@@ -724,6 +724,48 @@
       margin-bottom: 6px;
     }
 
+
+    .splash-today-box {
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid rgba(212, 175, 55, 0.75);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 10px 0 16px;
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      box-shadow: inset 0 0 0 2px rgba(248, 229, 233, 0.65);
+    }
+
+    .splash-today-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .splash-today-pill {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid rgba(127, 16, 41, 0.25);
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.76rem;
+    }
+
+    .splash-today-line {
+      margin-bottom: 5px;
+    }
+
+    .splash-today-line:last-child {
+      margin-bottom: 0;
+    }
+
     .splash-sub {
       font-size: 1.05rem;
       font-weight: 700;
@@ -990,8 +1032,9 @@
     <div class="splash-card" onclick="event.stopPropagation()">
       <div class="splash-star">⭐🎄✨</div>
       <div class="splash-church">St. Stephen's Malankara Catholic Church, Poozhikkad</div>
-      <div class="splash-title">ഏവർക്കും സന്തോഷകരമായ ക്രിസ്തുമസ് ആശംസകൾ!</div>
-      <div class="splash-sub">Happy Christmas 2026 🎶</div>
+      <div id="splashHeading" class="splash-title">ഏവർക്കും സന്തോഷകരമായ ക്രിസ്തുമസ് ആശംസകൾ!</div>
+      <div id="splashSub" class="splash-sub">Happy Christmas 2026 🎶</div>
+      <div id="splashTodayRoute" class="splash-today-box hidden"></div>
       <button class="splash-btn" onclick="dismissSplash()">ഗാനങ്ങൾ തുറക്കുക ›</button>
     </div>
   </div>
@@ -1425,6 +1468,20 @@
     const CAPTAIN_PIN = "9876";
     const LIVE_NODE_URL = `${FIREBASE_DB_URL}/carol2026/liveState.json`;
 
+    function getOrCreateDeviceId() {
+      try {
+        let id = localStorage.getItem("carol_device_id");
+        if (!id) {
+          id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+          localStorage.setItem("carol_device_id", id);
+        }
+        return id;
+      } catch (e) {
+        return "dev_" + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    const DEVICE_ID = getOrCreateDeviceId();
     let isCaptain = false;
     let isFollowingLive = true;
     let lastRemoteSongNum = null;
@@ -1470,10 +1527,63 @@
       }
     }
 
-    function toggleCaptainAuth() {
+    async function releaseCaptainLock() {
+      try {
+        const res = await fetch(`${LIVE_NODE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const data = res.ok ? await res.json() : null;
+        if (!data || data.captainId === DEVICE_ID) {
+          const payload = {
+            songNumber: data && typeof data.songNumber === "number" ? data.songNumber : (lastBroadcastSongNum || songs[currentSongIndex].number),
+            captainId: null,
+            updatedAt: Date.now()
+          };
+          await fetch(LIVE_NODE_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (e) {}
+    }
+
+    async function claimCaptainLock(songNumber) {
+      const payload = {
+        songNumber: songNumber,
+        captainId: DEVICE_ID,
+        updatedAt: Date.now()
+      };
+      try {
+        await fetch(LIVE_NODE_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    function handleCaptainTakeoverKick() {
+      if (!isCaptain) return;
+      isCaptain = false;
+      isFollowingLive = true;
+      lastBroadcastSongNum = null;
+      try {
+        sessionStorage.removeItem("carol_captain_auth");
+        localStorage.setItem("carol_follow_live", "1");
+      } catch (e) {}
+      updateSyncUI();
+      alert("⚠️ മറ്റൊരു ഉപകരണം സോങ് ക്യാപ്റ്റൻ മോഡ് ഏറ്റെടുത്തു. നിങ്ങളുടെ ക്യാപ്റ്റൻ മോഡ് ഓഫാക്കിയിരിക്കുന്നു.");
+    }
+
+    async function toggleCaptainAuth() {
       if (isCaptain) {
         isCaptain = false;
-        try { sessionStorage.removeItem("carol_captain_auth"); } catch (e) {}
+        isFollowingLive = true;
+        lastBroadcastSongNum = null;
+        try {
+          sessionStorage.removeItem("carol_captain_auth");
+          localStorage.setItem("carol_follow_live", "1");
+        } catch (e) {}
+        await releaseCaptainLock();
         updateSyncUI();
         startLivePolling();
         return;
@@ -1486,10 +1596,15 @@
         isFollowingLive = false;
         try { sessionStorage.setItem("carol_captain_auth", "1"); } catch (e) {}
         const currentSong = songs[currentSongIndex];
+        const activeNum = (!songView.classList.contains("hidden") && currentSong)
+          ? currentSong.number
+          : (lastRemoteSongNum || songs[0].number);
         if (!songView.classList.contains("hidden") && currentSong) {
-          broadcastSong(currentSong.number);
+          lastBroadcastSongNum = currentSong.number;
         }
+        await claimCaptainLock(activeNum);
         updateSyncUI();
+        startLivePolling();
       } else {
         alert("തെറ്റായ PIN!");
       }
@@ -1511,6 +1626,7 @@
       updateSyncUI();
       const payload = {
         songNumber: songNumber,
+        captainId: DEVICE_ID,
         updatedAt: Date.now()
       };
       try {
@@ -1525,18 +1641,33 @@
     }
 
     async function pollLiveState(forceJump = false) {
-      if (isCaptain || !isFollowingLive) return;
+      if (!isCaptain && !isFollowingLive) return;
       try {
         const res = await fetch(`${LIVE_NODE_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
         if (!data || typeof data.songNumber !== "number") return;
 
+        if (isCaptain) {
+          if (data.captainId && data.captainId !== DEVICE_ID) {
+            handleCaptainTakeoverKick();
+            lastRemoteSongNum = data.songNumber;
+            lastRemoteUpdatedAt = Number(data.updatedAt || 0);
+            const targetIndex = songs.findIndex((s) => s.number === data.songNumber);
+            if (targetIndex !== -1 && (songView.classList.contains("hidden") || currentSongIndex !== targetIndex)) {
+              openSong(targetIndex, true, true);
+            }
+            updateSyncUI();
+          }
+          return;
+        }
+
+        const prevRemoteSong = lastRemoteSongNum;
         lastRemoteSongNum = data.songNumber;
         const updatedAt = Number(data.updatedAt || 0);
         const targetIndex = songs.findIndex((s) => s.number === data.songNumber);
 
-        if (targetIndex !== -1 && (forceJump || updatedAt > lastRemoteUpdatedAt || data.songNumber !== lastRemoteSongNum)) {
+        if (targetIndex !== -1 && (forceJump || updatedAt > lastRemoteUpdatedAt || data.songNumber !== prevRemoteSong)) {
           lastRemoteUpdatedAt = updatedAt;
           if (songView.classList.contains("hidden") || currentSongIndex !== targetIndex) {
             openSong(targetIndex, true, true);
@@ -1552,7 +1683,7 @@
       if (pollTimer) clearInterval(pollTimer);
       pollLiveState(true);
       pollTimer = setInterval(() => {
-        if (!isCaptain && isFollowingLive) {
+        if (isCaptain || isFollowingLive) {
           pollLiveState(false);
         }
       }, 1800);
@@ -1841,6 +1972,72 @@
     updateSyncUI();
     startLivePolling();
 
+
+    function getTodayDateKeyIST() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        }).formatToParts(new Date());
+        const map = {};
+        parts.forEach((p) => { map[p.type] = p.value; });
+        return `${map.day}/${map.month}/${map.year}`;
+      } catch (e) {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const yyyy = now.getFullYear();
+        return `${dd}/${mm}/${yyyy}`;
+      }
+    }
+
+    function configureSplashMessage() {
+      const todayKey = getTodayDateKeyIST();
+      const matchIdx = carolDates.findIndex((d) => d.dateLabel === todayKey);
+      const headingEl = document.getElementById("splashHeading");
+      const subEl = document.getElementById("splashSub");
+      const todayBox = document.getElementById("splashTodayRoute");
+
+      if (matchIdx !== -1) {
+        const item = carolDates[matchIdx];
+        selectedDateIndex = matchIdx;
+        if (headingEl) headingEl.textContent = "ഇന്നത്തെ റൂട്ട്";
+        if (subEl) subEl.textContent = `${item.dateLabel} (${item.day})`;
+        if (todayBox) {
+          todayBox.classList.remove("hidden");
+          if (item.greeting) {
+            todayBox.innerHTML = `
+              <div class="splash-today-meta">
+                <span>ദിവസം ${item.id}</span>
+                <span class="splash-today-pill">ഇന്ന്</span>
+              </div>
+              <div class="splash-today-line"><strong>🎄 ശുശ്രൂഷ:</strong> ${item.route}</div>
+              <div class="splash-today-line" style="font-weight:800; color:var(--primary);">✨ ${item.greeting}</div>
+            `;
+          } else {
+            todayBox.innerHTML = `
+              <div class="splash-today-meta">
+                <span>ദിവസം ${item.id}</span>
+                <span class="splash-today-pill">ഇന്ന്</span>
+              </div>
+              <div class="splash-today-line"><strong>🙏 നേതൃത്വം:</strong> ${item.leadership}</div>
+              <div class="splash-today-line"><strong>🗺️ റൂട്ട്:</strong> ${item.route}</div>
+            `;
+          }
+        }
+      } else {
+        if (headingEl) headingEl.textContent = "ഏവർക്കും സന്തോഷകരമായ ക്രിസ്തുമസ് ആശംസകൾ!";
+        if (subEl) subEl.textContent = "Happy Christmas 2026 🎶";
+        if (todayBox) {
+          todayBox.classList.add("hidden");
+          todayBox.innerHTML = "";
+        }
+      }
+    }
+
+    configureSplashMessage();
     renderInstructions();
     renderCarolDates();
     renderIndex();
