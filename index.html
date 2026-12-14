@@ -629,9 +629,347 @@
       cursor: not-allowed;
       box-shadow: none;
     }
+
+    /* Festive Welcome Splash Overlay */
+    .welcome-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 35%, rgba(139, 18, 45, 0.96) 0%, rgba(43, 5, 13, 0.98) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .welcome-splash.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(180deg, #fffdf7 0%, #f7ebd7 100%);
+      color: var(--primary);
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: 28px 22px 24px;
+      box-shadow:
+        inset 0 0 0 4px rgba(255, 253, 247, 0.85),
+        0 20px 48px rgba(15, 2, 5, 0.65);
+      animation: splashPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes splashPop {
+      0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .splash-star {
+      font-size: 2.5rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: starPulse 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes starPulse {
+      from { transform: scale(0.95); filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.5)); }
+      to { transform: scale(1.1); filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.95)); }
+    }
+
+    .splash-church {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .splash-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .splash-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #8b122d;
+      margin-bottom: 16px;
+    }
+
+    .splash-btn {
+      background: linear-gradient(135deg, #91122e 0%, #4a0817 100%);
+      color: #fffdf7;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #29030b, 0 8px 16px rgba(24, 2, 7, 0.32);
+    }
+
+
+    /* Night / High-Contrast Dark Reading Mode */
+    body.night-mode {
+      --bg: #0b0709;
+      --surface: #181215;
+      --cream-soft: #22181c;
+      --primary: #ffd98e;
+      --accent: #f5d08a;
+      --accent-soft: #2c161d;
+      --gold: #d4af37;
+      --gold-light: #ffe299;
+      --text: #fff9ed;
+      --muted: #cbb7a6;
+      --border: #4a353b;
+      background-color: #0b0709;
+      background-image: none;
+    }
+
+    body.night-mode header {
+      background: #140b0e;
+      border-bottom-color: rgba(212, 175, 55, 0.45);
+    }
+
+    body.night-mode .controls input {
+      background: #181215;
+      color: #fff9ed;
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    body.night-mode .action-pill-btn.gold-theme {
+      background: #23171b;
+      color: #ffd98e;
+      border-color: rgba(212, 175, 55, 0.7);
+      box-shadow: 0 4px 0 #050203;
+    }
+
+    body.night-mode .drawer-panel,
+    body.night-mode .song-card {
+      background: #140f12;
+      color: #fff9ed;
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+    }
+
+    body.night-mode .route-detail-box,
+    body.night-mode .instructions-list li {
+      background: #1c1418;
+      color: #fff9ed;
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    body.night-mode .date-btn,
+    body.night-mode .num-btn,
+    body.night-mode .icon-btn,
+    body.night-mode .nav-btn:not(.primary) {
+      background: #1c1418;
+      color: #ffd98e;
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 3px 0 #050203;
+    }
+
+    body.night-mode .num-btn:active {
+      background: #d4af37;
+      color: #140b0e;
+    }
+
+    body.night-mode .song-row {
+      background: #181215;
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    body.night-mode .song-row:hover {
+      background: #241a1f;
+    }
+
+    body.night-mode .song-row-title,
+    body.night-mode .lyrics {
+      color: #fffaf0;
+    }
+
+    body.night-mode .song-title,
+    body.night-mode .panel-title,
+    body.night-mode .route-detail-box h3,
+    body.night-mode .route-info-row strong {
+      color: #ffd98e;
+    }
+
+    body.night-mode .close-panel-btn {
+      background: #2c161d;
+      color: #ffd98e;
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .font-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .preset-btn {
+      background: linear-gradient(180deg, #fffdf7 0%, #f4e7d3 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.75);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 0 #7f1029;
+    }
+
+    .preset-btn.active-preset {
+      background: linear-gradient(135deg, #91122e 0%, #4a0817 100%);
+      color: #fffdf7;
+      border-color: var(--gold-light);
+    }
+
+    body.night-mode .preset-btn {
+      background: #1c1418;
+      color: #ffd98e;
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 2px 0 #050203;
+    }
+
+    body.night-mode .preset-btn.active-preset {
+      background: #d4af37;
+      color: #140b0e;
+    }
+
+
+    /* Live Song Captain Sync Bar & Controls */
+    .live-sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(139, 18, 45, 0.92) 0%, rgba(54, 6, 17, 0.95) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      border-radius: 16px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      color: #fffdf7;
+      box-shadow: 0 6px 16px rgba(24, 2, 7, 0.35);
+    }
+
+    .live-sync-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #9ca3af;
+      flex-shrink: 0;
+    }
+
+    .live-dot.active {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .live-dot.captain {
+      background: #facc15;
+      box-shadow: 0 0 10px #facc15;
+    }
+
+    .live-sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      background: #fffdf7;
+      color: var(--primary);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #4a0817;
+    }
+
+    .sync-pill.live-on {
+      background: #14532d;
+      color: #dcfce7;
+      border-color: #4ade80;
+      box-shadow: 0 2px 0 #052e16;
+    }
+
+    .sync-pill.captain-on {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #1f090e;
+      border-color: #fef08a;
+      box-shadow: 0 2px 0 #78350f;
+    }
+
+    .captain-banner {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #4a0817;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    body.night-mode .live-sync-bar {
+      background: #1c1317;
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    body.night-mode .sync-pill:not(.live-on):not(.captain-on) {
+      background: #2a1d23;
+      color: #ffd98e;
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 2px 0 #050203;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- FESTIVE SPLASH OVERLAY -->
+  <div id="welcomeSplash" class="welcome-splash" onclick="dismissSplash()">
+    <div class="splash-card" onclick="event.stopPropagation()">
+      <div class="splash-star">⭐🎄✨</div>
+      <div class="splash-church">St. Stephen's Malankara Catholic Church, Poozhikkad</div>
+      <div class="splash-title">ഏവർക്കും സന്തോഷകരമായ ക്രിസ്തുമസ് ആശംസകൾ!</div>
+      <div class="splash-sub">Happy Christmas 2026 🎶</div>
+      <button class="splash-btn" onclick="dismissSplash()">ഗാനങ്ങൾ തുറക്കുക ›</button>
+    </div>
+  </div>
 
   <header>
     <div id="churchHeaderBrand" class="church-header-brand">
@@ -647,8 +985,9 @@
     </div>
     <h1 id="headerTitle" class="hidden">✨ ക്രിസ്തുമസ് ഗാനങ്ങൾ</h1>
     <div class="header-actions">
-      <button id="headerDatesBtn" class="icon-btn hidden" onclick="togglePanel('dates')">📅 Carol Dates 2026</button>
-      <button id="headerBackBtn" class="icon-btn hidden" onclick="showIndex()">Home / ഗാനങ്ങൾ</button>
+      <button id="themeToggleBtn" class="icon-btn" onclick="toggleNightMode()" aria-label="Toggle Night Contrast">🌙 രാത്രി</button>
+      <button id="headerDatesBtn" class="icon-btn hidden" onclick="togglePanel('dates')">📅 കരോൾ തീയതികൾ 2026</button>
+      <button id="headerBackBtn" class="icon-btn hidden" onclick="showIndex()">ഗാനങ്ങൾ</button>
     </div>
   </header>
 
@@ -656,7 +995,7 @@
     <!-- CAROL DATES 2026 PANEL (Available from anywhere) -->
     <section id="datesPanel" class="drawer-panel hidden">
       <div class="panel-header">
-        <div class="panel-title">📅 Carol Dates 2026</div>
+        <div class="panel-title">📅 കരോൾ തീയതികൾ 2026</div>
         <button class="close-panel-btn" onclick="closePanels()">✕ അടയ്ക്കുക</button>
       </div>
       <div id="datesGrid" class="dates-grid"></div>
@@ -668,11 +1007,22 @@
 </div>
 
 
+            <div id="liveSyncBar" class="live-sync-bar">
+        <div class="live-sync-status">
+          <span id="liveDot" class="live-dot"></span>
+          <span id="liveStatusText">ലൈവ് സിങ്ക്: ഓഫ് (ഓഫ്‌ലൈൻ/സ്വതന്ത്രം)</span>
+        </div>
+        <div class="live-sync-actions">
+          <button id="followToggleBtn" class="sync-pill" onclick="toggleFollowMode()">📡 ലൈവ് ഓൺ</button>
+          <button id="captainBtn" class="sync-pill" onclick="toggleCaptainAuth()">👑 ക്യാപ്റ്റൻ</button>
+        </div>
+      </div>
+
       <div class="controls">
         <input
           type="text"
           id="searchInput"
-          placeholder="നമ്പർ അല്ലെങ്കിൽ വരികൾ തിരയുക (Search)..."
+          placeholder="നമ്പർ അല്ലെങ്കിൽ വരികൾ തിരയുക..."
           oninput="filterSongs()"
         />
       </div>
@@ -680,7 +1030,7 @@
       <!-- ACTION BUTTONS ABOVE SONG NUMBERS -->
       <div class="quick-action-row">
         <button id="datesToggleBtn" class="action-pill-btn gold-theme" onclick="togglePanel('dates')">
-          📅 Carol Dates 2026
+          📅 കരോൾ തീയതികൾ 2026
         </button>
         <button id="instructionsToggleBtn" class="action-pill-btn" onclick="togglePanel('instructions')">
           📋 നിർദേശങ്ങൾ
@@ -696,15 +1046,19 @@
         <ol id="instructionsList" class="instructions-list"></ol>
       </section>
 
-      <div class="section-label">✦ ഗാന നമ്പർ തിരഞ്ഞെടുക്കുക (Tap a Number)</div>
+      <div class="section-label">✦ ഗാന നമ്പർ തിരഞ്ഞെടുക്കുക</div>
       <div id="numberGrid" class="number-grid"></div>
 
-      <div class="section-label">✦ ഗാനങ്ങളുടെ പട്ടിക (Song List)</div>
+      <div class="section-label">✦ ഗാനങ്ങളുടെ പട്ടിക</div>
       <div id="songList" class="song-list"></div>
     </section>
 
     <!-- SINGLE SONG VIEW -->
     <section id="songView" class="hidden">
+      <div id="songCaptainBanner" class="captain-banner hidden">
+        <span id="songCaptainBannerText">👑 സോങ് ക്യാപ്റ്റൻ മോഡ് സജീവം — ഈ ഗാനം എല്ലാവരിലും കാണാം</span>
+        <button class="sync-pill" onclick="showIndex()">എല്ലാ നമ്പറുകളും</button>
+      </div>
       <article class="song-card">
         <div class="song-meta">
           <div>
@@ -712,6 +1066,9 @@
             <h2 id="viewTitle" class="song-title">Song Title</h2>
           </div>
           <div class="font-controls">
+            <button class="preset-btn" data-size="16" onclick="setFontSize(16)">ചെറുത്</button>
+            <button class="preset-btn active-preset" data-size="19" onclick="setFontSize(19)">ഇടത്തരം</button>
+            <button class="preset-btn" data-size="24" onclick="setFontSize(24)">വലുത്</button>
             <button class="icon-btn" onclick="changeFontSize(-2)" aria-label="Decrease text size">A-</button>
             <button class="icon-btn" onclick="changeFontSize(2)" aria-label="Increase text size">A+</button>
           </div>
@@ -819,7 +1176,7 @@
     "leadership": "ക്രിസ്തുമസ് ശുശ്രൂഷ",
     "serviceTime": "രാത്രി 9 ന്",
     "route": "ക്രിസ്തുമസ് ശുശ്രൂഷ - രാത്രി 9 ന്",
-    "greeting": "Happy Christmas ⭐ 🎄🎁"
+    "greeting": "ഏവർക്കും സന്തോഷകരമായ ക്രിസ്തുമസ് ആശംസകൾ ⭐ 🎄🎁"
   }
 ];
 
@@ -1036,10 +1393,148 @@
   },
   {
     "number": 43,
-    "title": "We wish you",
-    "lyrics": "We wish you a merry christmas and\nWe wish you a happy new year..\nജാതനായി നമ്മൾക്കായി യേശു മറിയത്തിൻ പൊൻ മകനായി (2)\nപാപം പോക്കിടാൻ പാരിടത്തിൽ ജാതനായ്\nപാപികൾക്കായിന്ന് ജാതനായ് (2)\nജാതനായി നമ്മൾക്കായി യേശു മറിയത്തിൻ പൊൻ മകനായി (2)\nഹ ഹ സന്തോഷം യേശു ഭൂവിൽ ജാതനായ്\nബേത്ലഹേമിലെ ഒരു കാലിത്തൊഴുത്തിൽ (2)\nആട്ടിടയർ കൂട്ടമായ് ചേർന്ന് ഹല്ലേലുയ്യ പാടുന്നു (2)"
+    "title": "വി വിഷ് യൂ (We wish you)",
+    "lyrics": "വി വിഷ് യൂ എ മെറി ക്രിസ്മസ് ആൻഡ്\nവി വിഷ് യൂ എ ഹാപ്പി ന്യൂ ഇയർ..\n(We wish you a merry christmas and\nWe wish you a happy new year..)\nജാതനായി നമ്മൾക്കായി യേശു മറിയത്തിൻ പൊൻ മകനായി (2)\nപാപം പോക്കിടാൻ പാരിടത്തിൽ ജാതനായ്\nപാപികൾക്കായിന്ന് ജാതനായ് (2)\nജാതനായി നമ്മൾക്കായി യേശു മറിയത്തിൻ പൊൻ മകനായി (2)\nഹ ഹ സന്തോഷം യേശു ഭൂവിൽ ജാതനായ്\nബേത്ലഹേമിലെ ഒരു കാലിത്തൊഴുത്തിൽ (2)\nആട്ടിടയർ കൂട്ടമായ് ചേർന്ന് ഹല്ലേലുയ്യ പാടുന്നു (2)"
   }
 ];
+
+
+    const FIREBASE_DB_URL = "https://carol-songbook-2026-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const CAPTAIN_PIN = "9876";
+    const LIVE_NODE_URL = `${FIREBASE_DB_URL}/carol2026/liveState.json`;
+
+    let isCaptain = false;
+    let isFollowingLive = true;
+    let lastRemoteSongNum = null;
+    let lastRemoteUpdatedAt = 0;
+    let lastBroadcastSongNum = null;
+    let pollTimer = null;
+
+    function updateSyncUI() {
+      const dot = document.getElementById("liveDot");
+      const statusText = document.getElementById("liveStatusText");
+      const followBtn = document.getElementById("followToggleBtn");
+      const captainBtn = document.getElementById("captainBtn");
+      const banner = document.getElementById("songCaptainBanner");
+
+      if (isCaptain) {
+        dot.className = "live-dot captain";
+        statusText.textContent = lastBroadcastSongNum
+          ? `👑 ക്യാപ്റ്റൻ മോഡ് (തത്സമയം: #${lastBroadcastSongNum})`
+          : "👑 ക്യാപ്റ്റൻ മോഡ് സജീവം (ഗാനം തിരഞ്ഞെടുക്കുക)";
+        captainBtn.textContent = "👑 ക്യാപ്റ്റൻ (ON)";
+        captainBtn.className = "sync-pill captain-on";
+        followBtn.classList.add("hidden");
+        if (banner) banner.classList.remove("hidden");
+      } else {
+        followBtn.classList.remove("hidden");
+        captainBtn.textContent = "🔐 ക്യാപ്റ്റൻ";
+        captainBtn.className = "sync-pill";
+        if (banner) banner.classList.add("hidden");
+
+        if (isFollowingLive) {
+          dot.className = "live-dot active";
+          statusText.textContent = lastRemoteSongNum
+            ? `📡 ലൈവ് ഓൺ — ക്യാപ്റ്റൻ ഗാനം #${lastRemoteSongNum}`
+            : "📡 ലൈവ് ഓൺ — ക്യാപ്റ്റനായി കാത്തിരിക്കുന്നു";
+          followBtn.textContent = "📡 ലൈവ് ഓൺ";
+          followBtn.className = "sync-pill live-on";
+        } else {
+          dot.className = "live-dot";
+          statusText.textContent = "⏸️ ലൈവ് പോസ് ചെയ്തു (സ്വതന്ത്രമായി കാണുന്നു)";
+          followBtn.textContent = "📡 ലൈവ് ഓഫ്";
+          followBtn.className = "sync-pill";
+        }
+      }
+    }
+
+    function toggleCaptainAuth() {
+      if (isCaptain) {
+        isCaptain = false;
+        try { sessionStorage.removeItem("carol_captain_auth"); } catch (e) {}
+        updateSyncUI();
+        startLivePolling();
+        return;
+      }
+
+      const entered = prompt("സോങ് ക്യാപ്റ്റൻ 4-അക്ക PIN നൽകുക:");
+      if (entered === null) return;
+      if (entered.trim() === CAPTAIN_PIN) {
+        isCaptain = true;
+        isFollowingLive = false;
+        try { sessionStorage.setItem("carol_captain_auth", "1"); } catch (e) {}
+        const currentSong = songs[currentSongIndex];
+        if (!songView.classList.contains("hidden") && currentSong) {
+          broadcastSong(currentSong.number);
+        }
+        updateSyncUI();
+      } else {
+        alert("തെറ്റായ PIN!");
+      }
+    }
+
+    function toggleFollowMode() {
+      if (isCaptain) return;
+      isFollowingLive = !isFollowingLive;
+      try { localStorage.setItem("carol_follow_live", isFollowingLive ? "1" : "0"); } catch (e) {}
+      updateSyncUI();
+      if (isFollowingLive) {
+        pollLiveState(true);
+      }
+    }
+
+    async function broadcastSong(songNumber) {
+      if (!isCaptain) return;
+      lastBroadcastSongNum = songNumber;
+      updateSyncUI();
+      const payload = {
+        songNumber: songNumber,
+        updatedAt: Date.now()
+      };
+      try {
+        await fetch(LIVE_NODE_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        // Offline or network hiccup — songbook remains usable locally
+      }
+    }
+
+    async function pollLiveState(forceJump = false) {
+      if (isCaptain || !isFollowingLive) return;
+      try {
+        const res = await fetch(`${LIVE_NODE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data.songNumber !== "number") return;
+
+        lastRemoteSongNum = data.songNumber;
+        const updatedAt = Number(data.updatedAt || 0);
+        const targetIndex = songs.findIndex((s) => s.number === data.songNumber);
+
+        if (targetIndex !== -1 && (forceJump || updatedAt > lastRemoteUpdatedAt || data.songNumber !== lastRemoteSongNum)) {
+          lastRemoteUpdatedAt = updatedAt;
+          if (songView.classList.contains("hidden") || currentSongIndex !== targetIndex) {
+            openSong(targetIndex, true, true);
+          }
+        }
+        updateSyncUI();
+      } catch (err) {
+        // Ignore transient network errors
+      }
+    }
+
+    function startLivePolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollLiveState(true);
+      pollTimer = setInterval(() => {
+        if (!isCaptain && isFollowingLive) {
+          pollLiveState(false);
+        }
+      }, 1800);
+    }
 
     let currentSongIndex = 0;
     let currentFontSize = 18;
@@ -1093,7 +1588,7 @@
         box.innerHTML = `
           <h3>
             <span>📅 ${item.dateLabel} (${item.day})</span>
-            <span class="route-tag">Day ${item.id}</span>
+            <span class="route-tag">ദിവസം ${item.id}</span>
           </h3>
           <div class="route-info-row"><strong>🎄 ശുശ്രൂഷ:</strong> ${item.route}</div>
           <div class="route-info-row" style="margin-bottom:0; font-size:1.05rem; font-weight:800; color:var(--primary);">✨ ${item.greeting}</div>
@@ -1102,7 +1597,7 @@
         box.innerHTML = `
           <h3>
             <span>📅 ${item.dateLabel} (${item.day})</span>
-            <span class="route-tag">Day ${item.id}</span>
+            <span class="route-tag">ദിവസം ${item.id}</span>
           </h3>
           <div class="route-info-row"><strong>🙏 നേതൃത്വം:</strong> ${item.leadership}</div>
           <div class="route-info-row" style="margin-bottom:0;"><strong>🗺️ റൂട്ട്:</strong> ${item.route}</div>
@@ -1152,9 +1647,11 @@
       filtered.forEach((song) => {
         const realIndex = songs.findIndex((s) => s.number === song.number);
 
-        const firstLine = (song.lyrics || song.title).split(/\r?\n/)[0].trim();
-        const words = firstLine.split(/\s+/).filter(Boolean);
-        let hintText = words[0] || song.title;
+        const rawFirstLine = (song.lyrics || song.title).split(/\r?\n/)[0].trim();
+        const hasMalayalam = /[\u0D00-\u0D7F]/.test(rawFirstLine);
+        const sourceText = hasMalayalam ? rawFirstLine : song.title.replace(/\s*\(.*?\)\s*/g, "").trim();
+        const words = sourceText.split(/\s+/).filter(Boolean);
+        let hintText = words[0] || sourceText;
         if (words.length > 1 && (words[0] + " " + words[1]).length <= 13) {
           hintText = words[0] + " " + words[1];
         } else if (hintText.length > 11) {
@@ -1193,7 +1690,7 @@
       renderIndex(matches);
     }
 
-    function openSong(index, pushState = true) {
+    function openSong(index, pushState = true, fromRemote = false) {
       if (index < 0 || index >= songs.length) return;
       currentSongIndex = index;
       const song = songs[index];
@@ -1217,6 +1714,11 @@
 
       window.scrollTo({ top: 0, behavior: "instant" });
 
+      if (isCaptain && !fromRemote) {
+        broadcastSong(song.number);
+      }
+      updateSyncUI();
+
       if (pushState) {
         history.pushState({ songIndex: index }, "", `#song-${song.number}`);
       }
@@ -1239,10 +1741,54 @@
       openSong(currentSongIndex + delta);
     }
 
-    function changeFontSize(delta) {
-      currentFontSize = Math.min(30, Math.max(14, currentFontSize + delta));
-      document.documentElement.style.setProperty("--font-size", `${currentFontSize}px`);
+    function updatePresetHighlight() {
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        const presetVal = Number(btn.dataset.size);
+        btn.classList.toggle("active-preset", presetVal === currentFontSize);
+      });
     }
+
+    function setFontSize(size) {
+      currentFontSize = Math.min(32, Math.max(14, size));
+      document.documentElement.style.setProperty("--font-size", `${currentFontSize}px`);
+      updatePresetHighlight();
+      try { localStorage.setItem("carol_font_size", String(currentFontSize)); } catch (e) {}
+    }
+
+    function changeFontSize(delta) {
+      setFontSize(currentFontSize + delta);
+    }
+
+    function applyNightMode(isNight) {
+      document.body.classList.toggle("night-mode", isNight);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.textContent = isNight ? "☀️ പകൽ" : "🌙 രാത്രി";
+      }
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute("content", isNight ? "#0b0709" : "#4a0817");
+      }
+    }
+
+    function toggleNightMode() {
+      const next = !document.body.classList.contains("night-mode");
+      applyNightMode(next);
+      try { localStorage.setItem("carol_night_mode", next ? "1" : "0"); } catch (e) {}
+    }
+
+    // Restore saved font size & reading contrast mode
+    try {
+      const savedSize = Number(localStorage.getItem("carol_font_size"));
+      if (savedSize >= 14 && savedSize <= 32) {
+        setFontSize(savedSize);
+      } else {
+        setFontSize(19);
+      }
+      if (localStorage.getItem("carol_night_mode") === "1") {
+        applyNightMode(true);
+      }
+    } catch (e) {}
 
     window.addEventListener("popstate", (event) => {
       if (event.state && typeof event.state.songIndex === "number") {
@@ -1251,6 +1797,30 @@
         showIndex(false);
       }
     });
+
+    function dismissSplash() {
+      const splash = document.getElementById("welcomeSplash");
+      if (splash && !splash.classList.contains("fade-out")) {
+        splash.classList.add("fade-out");
+        setTimeout(() => splash.remove(), 500);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(dismissSplash, 2600);
+    });
+
+    try {
+      if (sessionStorage.getItem("carol_captain_auth") === "1") {
+        isCaptain = true;
+        isFollowingLive = false;
+      } else if (localStorage.getItem("carol_follow_live") === "0") {
+        isFollowingLive = false;
+      }
+    } catch (e) {}
+
+    updateSyncUI();
+    startLivePolling();
 
     renderInstructions();
     renderCarolDates();
