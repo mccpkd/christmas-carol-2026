@@ -509,6 +509,31 @@
     }
 
     /* Single Song Card */
+
+    .song-card {
+      touch-action: pan-y;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .song-card.swipe-out-left {
+      transform: translateX(-65px);
+      opacity: 0;
+    }
+
+    .song-card.swipe-out-right {
+      transform: translateX(65px);
+      opacity: 0;
+    }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 12px;
+      letter-spacing: 0.2px;
+    }
+
     .song-card {
       position: relative;
       background: linear-gradient(180deg, #fffdf7 0%, #f9f0e1 100%);
@@ -986,7 +1011,6 @@
     <h1 id="headerTitle" class="hidden">✨ ക്രിസ്തുമസ് ഗാനങ്ങൾ</h1>
     <div class="header-actions">
       <button id="themeToggleBtn" class="icon-btn" onclick="toggleNightMode()" aria-label="Toggle Night Contrast">🌙 രാത്രി</button>
-      <button id="headerDatesBtn" class="icon-btn hidden" onclick="togglePanel('dates')">📅 കരോൾ തീയതികൾ 2026</button>
       <button id="headerBackBtn" class="icon-btn hidden" onclick="showIndex()">ഗാനങ്ങൾ</button>
     </div>
   </header>
@@ -1066,15 +1090,13 @@
             <h2 id="viewTitle" class="song-title">Song Title</h2>
           </div>
           <div class="font-controls">
-            <button class="preset-btn" data-size="16" onclick="setFontSize(16)">ചെറുത്</button>
-            <button class="preset-btn active-preset" data-size="19" onclick="setFontSize(19)">ഇടത്തരം</button>
-            <button class="preset-btn" data-size="24" onclick="setFontSize(24)">വലുത്</button>
-            <button class="icon-btn" onclick="changeFontSize(-2)" aria-label="Decrease text size">A-</button>
-            <button class="icon-btn" onclick="changeFontSize(2)" aria-label="Increase text size">A+</button>
+            <button class="icon-btn" onclick="changeFontSize(-2)" aria-label="Decrease text size">-</button>
+            <button class="icon-btn" onclick="changeFontSize(2)" aria-label="Increase text size">+</button>
           </div>
         </div>
 
         <div id="viewLyrics" class="lyrics"></div>
+        <div class="swipe-hint">‹ സ്വൈപ്പ് ചെയ്ത് അടുത്തതോ മുമ്പത്തേതോ ഗാനത്തിലേക്ക് പോകാം ›</div>
       </article>
 
       <div class="nav-bar">
@@ -1546,7 +1568,6 @@
     const songList = document.getElementById("songList");
     const churchHeaderBrand = document.getElementById("churchHeaderBrand");
     const headerTitle = document.getElementById("headerTitle");
-    const headerDatesBtn = document.getElementById("headerDatesBtn");
     const headerBackBtn = document.getElementById("headerBackBtn");
     const datesPanel = document.getElementById("datesPanel");
     const instructionsPanel = document.getElementById("instructionsPanel");
@@ -1708,7 +1729,6 @@
       songView.classList.remove("hidden");
       churchHeaderBrand.classList.add("hidden");
       headerTitle.classList.remove("hidden");
-      headerDatesBtn.classList.remove("hidden");
       headerBackBtn.classList.remove("hidden");
       headerTitle.textContent = `✨ ക്രിസ്തുമസ് ഗാനങ്ങൾ (#${song.number})`;
 
@@ -1729,7 +1749,6 @@
       indexView.classList.remove("hidden");
       churchHeaderBrand.classList.remove("hidden");
       headerTitle.classList.add("hidden");
-      headerDatesBtn.classList.add("hidden");
       headerBackBtn.classList.add("hidden");
 
       if (pushState) {
@@ -1825,6 +1844,69 @@
     renderInstructions();
     renderCarolDates();
     renderIndex();
+
+
+    // Swipe left/right on song card to navigate previous/next song
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isSwiping = false;
+
+    const songCardEl = document.querySelector("#songView .song-card");
+
+    function animateAndOpenSong(delta) {
+      const targetIndex = currentSongIndex + delta;
+      if (targetIndex < 0 || targetIndex >= songs.length) return;
+      if (!songCardEl) {
+        openAdjacent(delta);
+        return;
+      }
+      const outClass = delta > 0 ? "swipe-out-left" : "swipe-out-right";
+      songCardEl.classList.add(outClass);
+      setTimeout(() => {
+        openAdjacent(delta);
+        songCardEl.classList.remove("swipe-out-left", "swipe-out-right");
+        songCardEl.style.transform = "";
+        songCardEl.style.opacity = "";
+      }, 150);
+    }
+
+    if (songCardEl) {
+      songCardEl.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isSwiping = true;
+        songCardEl.style.transition = "none";
+      }, { passive: true });
+
+      songCardEl.addEventListener("touchmove", (e) => {
+        if (!isSwiping || !e.touches || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+          const limitedDx = Math.max(-90, Math.min(90, dx));
+          songCardEl.style.transform = `translateX(${limitedDx}px)`;
+          songCardEl.style.opacity = String(Math.max(0.65, 1 - Math.abs(limitedDx) / 220));
+        }
+      }, { passive: true });
+
+      songCardEl.addEventListener("touchend", (e) => {
+        if (!isSwiping) return;
+        isSwiping = false;
+        songCardEl.style.transition = "transform 0.22s ease, opacity 0.22s ease";
+        const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : touchStartX;
+        const dx = endX - touchStartX;
+
+        if (dx <= -60 && currentSongIndex < songs.length - 1) {
+          animateAndOpenSong(1);
+        } else if (dx >= 60 && currentSongIndex > 0) {
+          animateAndOpenSong(-1);
+        } else {
+          songCardEl.style.transform = "";
+          songCardEl.style.opacity = "";
+        }
+      }, { passive: true });
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
