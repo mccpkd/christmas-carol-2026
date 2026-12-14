@@ -1023,21 +1023,383 @@
       box-shadow: 0 2px 0 #050203;
     }
 
+
+    /* Live Captain GPS Location Card & Controls */
+    .location-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 11px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%);
+      color: var(--text);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(24, 2, 7, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .location-card.active {
+      border-left: 5px solid #16a34a;
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffdf7 100%);
+      border-color: rgba(22, 163, 74, 0.45);
+    }
+
+    .location-card.off {
+      border-left: 5px solid #d4af37;
+      background: linear-gradient(180deg, #fffdf9 0%, #f6ede0 100%);
+    }
+
+    .loc-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .map-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .location-card.active .map-icon-badge {
+      background: #ffffff;
+      border: 1.5px solid rgba(22, 163, 74, 0.45);
+      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.14);
+    }
+
+    .location-card.off .map-icon-badge {
+      background: #ffffff;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 2px 6px rgba(24, 2, 7, 0.1);
+    }
+
+    .loc-text h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+
+    .loc-text p {
+      font-size: 0.84rem;
+      color: #5c4349;
+      line-height: 1.38;
+      font-weight: 600;
+    }
+
+    .location-card.active .loc-text p {
+      color: #065f46;
+    }
+
+    .location-card.off .loc-text p {
+      color: #6b4c53;
+    }
+
+    .open-map-btn {
+      background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+      color: #fffdf7;
+      border: 1.5px solid #86efac;
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #14532d, 0 5px 12px rgba(20, 83, 45, 0.28);
+      transition: transform 0.1s ease;
+    }
+
+    .open-map-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #14532d;
+    }
+
+    .captain-gps-panel {
+      background: linear-gradient(180deg, #fffdf9 0%, #f8efe0 100%);
+      color: #24070e;
+      border: 1.5px solid rgba(212, 175, 55, 0.85);
+      border-left: 5px solid #d97706;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(24, 2, 7, 0.28);
+    }
+
+    .captain-gps-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .captain-gps-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .captain-gps-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #fde68a;
+      color: #78350f;
+      border: 1px solid #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .captain-gps-label strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #4a0817;
+    }
+
+    .captain-gps-label span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.3;
+    }
+
+    .gps-switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .gps-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .gps-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.25s;
+      border-radius: 34px;
+      border: 1px solid #94a3b8;
+    }
+
+    .gps-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .gps-switch input:checked + .gps-slider {
+      background-color: #15803d;
+      border-color: #14532d;
+    }
+
+    .gps-switch input:checked + .gps-slider:before {
+      transform: translateX(24px);
+    }
+
+    .captain-gps-status {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(217, 119, 6, 0.45);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gps-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      animation: gpsPulse 1.5s infinite;
+    }
+
+    @keyframes gpsPulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      70% { transform: scale(1.45); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    /* GPS Permission Modal */
+    .gps-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 2, 7, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9998;
+    }
+
+    .gps-modal-backdrop.open {
+      display: flex;
+    }
+
+    .gps-modal-box {
+      background: linear-gradient(180deg, #fffdf7 0%, #f7ebd7 100%);
+      width: 100%;
+      max-width: 390px;
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      padding: 22px 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      color: var(--text);
+    }
+
+    .gps-modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .gps-modal-box h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .gps-modal-box p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .gps-modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .gps-modal-actions button {
+      flex: 1;
+      padding: 11px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .gps-btn-cancel {
+      background: #f3e8ea;
+      color: var(--primary);
+      border: 1.5px solid rgba(127, 16, 41, 0.3);
+    }
+
+    .gps-btn-confirm {
+      background: linear-gradient(135deg, #91122e 0%, #4a0817 100%);
+      color: #fffdf7;
+      border: 1.5px solid var(--gold-light);
+      box-shadow: 0 3px 0 #29030b;
+    }
+
+    /* Night mode overrides for Location Card & Captain GPS Panel */
+    body.night-mode .location-card {
+      background: #1a1417;
+      color: #fff9ed;
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    body.night-mode .location-card.active {
+      background: #14241b;
+      border-left-color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.4);
+    }
+
+    body.night-mode .location-card.off {
+      background: #1a1417;
+      border-left-color: #d4af37;
+    }
+
+    body.night-mode .location-card.active .map-icon-badge {
+      background: #ffffff;
+      border-color: rgba(74, 222, 128, 0.6);
+    }
+
+    body.night-mode .location-card.off .map-icon-badge {
+      background: #ffffff;
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    body.night-mode .loc-text h2 {
+      color: #ffd98e;
+    }
+
+    body.night-mode .location-card.active .loc-text p {
+      color: #a7f3d0;
+    }
+
+    body.night-mode .location-card.off .loc-text p {
+      color: #d6c5b8;
+    }
+
+    body.night-mode .captain-gps-panel {
+      background: #1d1613;
+      color: #fff9ed;
+      border-color: rgba(212, 175, 55, 0.55);
+      border-left-color: #f59e0b;
+    }
+
+    body.night-mode .captain-gps-label strong {
+      color: #fde68a;
+    }
+
+    body.night-mode .captain-gps-label span {
+      color: #e5d4c0;
+    }
+
+    body.night-mode .captain-gps-status {
+      color: #a7f3d0;
+    }
+
   </style>
 </head>
 <body>
-
-  <!-- FESTIVE SPLASH OVERLAY -->
-  <div id="welcomeSplash" class="welcome-splash" onclick="dismissSplash()">
-    <div class="splash-card" onclick="event.stopPropagation()">
-      <div class="splash-star">⭐🎄✨</div>
-      <div class="splash-church">St. Stephen's Malankara Catholic Church, Poozhikkad</div>
-      <div id="splashHeading" class="splash-title">ഏവർക്കും സന്തോഷകരമായ ക്രിസ്തുമസ് ആശംസകൾ!</div>
-      <div id="splashSub" class="splash-sub">Happy Christmas 2026 🎶</div>
-      <div id="splashTodayRoute" class="splash-today-box hidden"></div>
-      <button class="splash-btn" onclick="dismissSplash()">ഗാനങ്ങൾ തുറക്കുക ›</button>
-    </div>
-  </div>
 
   <header>
     <div id="churchHeaderBrand" class="church-header-brand">
@@ -1071,10 +1433,7 @@
 
     <!-- INDEX VIEW -->
     <section id="indexView">
-</div>
-
-
-            <div id="liveSyncBar" class="live-sync-bar">
+      <div id="liveSyncBar" class="live-sync-bar">
         <div class="live-sync-status">
           <span id="liveDot" class="live-dot"></span>
           <span id="liveStatusText">ലൈവ് സിങ്ക്: ഓഫ് (ഓഫ്‌ലൈൻ/സ്വതന്ത്രം)</span>
@@ -1083,6 +1442,58 @@
           <button id="followToggleBtn" class="sync-pill" onclick="toggleFollowMode()">📡 ലൈവ് ഓൺ</button>
           <button id="captainBtn" class="sync-pill" onclick="toggleCaptainAuth()">👑 ക്യാപ്റ്റൻ</button>
         </div>
+      </div>
+
+      <!-- CAPTAIN GPS LOCATION CONTROL (Visible when Captain Mode is active) -->
+      <div id="captainGpsPanel" class="captain-gps-panel hidden" aria-live="polite">
+        <div class="captain-gps-row">
+          <div class="captain-gps-label">
+            <div class="captain-gps-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+              </svg>
+            </div>
+            <div>
+              <strong>കരോൾ GPS ലൊക്കേഷൻ ഷെയർ</strong>
+              <span id="captainGpsSubtext">ഓൺ ചെയ്താൽ മറ്റുള്ളവർക്ക് മാപ്പിൽ ലൊക്കേഷൻ കാണാം</span>
+            </div>
+          </div>
+          <label class="gps-switch" aria-label="കരോൾ ലൊക്കേഷൻ ഓൺ / ഓഫ്">
+            <input type="checkbox" id="captainGpsToggle" onchange="toggleCaptainGps(this.checked)" />
+            <span class="gps-slider"></span>
+          </label>
+        </div>
+        <div id="captainGpsStatus" class="captain-gps-status hidden">
+          <span class="gps-pulse-dot"></span>
+          <span id="captainGpsCoordsText">ലൊക്കേഷൻ അപ്ഡേറ്റ് ചെയ്യുന്നു...</span>
+        </div>
+      </div>
+
+      <!-- USER CAROL LOCATION CARD -->
+      <div id="userLocationCard" class="location-card off" aria-live="polite">
+        <div class="loc-info">
+          <div class="map-icon-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="32" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <path d="M2 12L13 6L23 11L34 6V24L23 29L13 24L2 29V12Z" fill="#f1f5f9"/>
+              <path d="M13 6V24M23 11V29" stroke="#cbd5e1" stroke-width="1.4"/>
+              <path d="M2 18L13 14L23 21L34 16" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M18 7.5C14.134 7.5 11 10.634 11 14.5C11 19.75 18 27.5 18 27.5C18 27.5 25 19.75 25 14.5C25 10.634 21.866 7.5 18 7.5Z" fill="#ea4335" stroke="#ffffff" stroke-width="1.4"/>
+              <circle cx="18" cy="14.5" r="2.8" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="loc-text">
+            <h2>കരോൾ ലൊക്കേഷൻ</h2>
+            <p id="userLocationInstruction">ക്യാപ്റ്റൻ ലൊക്കേഷൻ ഓഫ് ചെയ്തിരിക്കുന്നു.</p>
+          </div>
+        </div>
+        <a id="openMapBtn" class="open-map-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+          <span>മാപ്പ്</span>
+        </a>
       </div>
 
       <div class="controls">
@@ -1149,6 +1560,26 @@
       </div>
     </section>
   </main>
+
+  <!-- CAPTAIN GPS PERMISSION MODAL -->
+  <div id="gpsPermissionModal" class="gps-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gpsModalTitle">
+    <div class="gps-modal-box">
+      <div class="gps-modal-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <h3 id="gpsModalTitle">കരോൾ ലൊക്കേഷൻ അനുമതി</h3>
+      <p>
+        ക്യാപ്റ്റൻ മോഡ് ഓൺ ആയതിനാൽ കരോൾ സംഘത്തിന്റെ തത്സമയ ലൊക്കേഷൻ മറ്റുള്ളവർക്ക് മാപ്പിൽ കാണുന്നതിനായി നിങ്ങളുടെ ഫോണിന്റെ GPS അനുമതി ആവശ്യമാണ്. തുടരണോ?
+      </p>
+      <div class="gps-modal-actions">
+        <button class="gps-btn-cancel" onclick="declineCaptainGpsPermission()">വേണ്ട (ഓഫ്)</button>
+        <button class="gps-btn-confirm" onclick="acceptCaptainGpsPermission()">അനുമതി നൽകുക</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const instructions = [
@@ -1467,6 +1898,7 @@
     const FIREBASE_DB_URL = "https://carol-songbook-2026-default-rtdb.asia-southeast1.firebasedatabase.app";
     const CAPTAIN_PIN = "9876";
     const LIVE_NODE_URL = `${FIREBASE_DB_URL}/carol2026/liveState.json`;
+    const LOCATION_NODE_URL = `${FIREBASE_DB_URL}/carol2026/liveLocation.json`;
 
     function getOrCreateDeviceId() {
       try {
@@ -1488,6 +1920,9 @@
     let lastRemoteUpdatedAt = 0;
     let lastBroadcastSongNum = null;
     let pollTimer = null;
+    let gpsWatchId = null;
+    let isGpsSharing = false;
+    let remoteLocationState = { active: false, lat: null, lng: null, updatedAt: null };
 
     function updateSyncUI() {
       const dot = document.getElementById("liveDot");
@@ -1495,6 +1930,8 @@
       const followBtn = document.getElementById("followToggleBtn");
       const captainBtn = document.getElementById("captainBtn");
       const banner = document.getElementById("songCaptainBanner");
+      const gpsPanel = document.getElementById("captainGpsPanel");
+      const userLocCard = document.getElementById("userLocationCard");
 
       if (isCaptain) {
         dot.className = "live-dot captain";
@@ -1505,11 +1942,15 @@
         captainBtn.className = "sync-pill captain-on";
         followBtn.classList.add("hidden");
         if (banner) banner.classList.remove("hidden");
+        if (gpsPanel) gpsPanel.classList.remove("hidden");
+        if (userLocCard) userLocCard.classList.add("hidden");
       } else {
         followBtn.classList.remove("hidden");
         captainBtn.textContent = "🔐 ക്യാപ്റ്റൻ";
         captainBtn.className = "sync-pill";
         if (banner) banner.classList.add("hidden");
+        if (gpsPanel) gpsPanel.classList.add("hidden");
+        if (userLocCard) userLocCard.classList.remove("hidden");
 
         if (isFollowingLive) {
           dot.className = "live-dot active";
@@ -1563,6 +2004,7 @@
 
     function handleCaptainTakeoverKick() {
       if (!isCaptain) return;
+      stopCaptainGps(false);
       isCaptain = false;
       isFollowingLive = true;
       lastBroadcastSongNum = null;
@@ -1576,6 +2018,7 @@
 
     async function toggleCaptainAuth() {
       if (isCaptain) {
+        await stopCaptainGps(true);
         isCaptain = false;
         isFollowingLive = true;
         lastBroadcastSongNum = null;
@@ -1605,9 +2048,179 @@
         await claimCaptainLock(activeNum);
         updateSyncUI();
         startLivePolling();
+        openGpsPermissionModal();
       } else {
         alert("തെറ്റായ PIN!");
       }
+    }
+
+    function openGpsPermissionModal() {
+      const modal = document.getElementById("gpsPermissionModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeGpsPermissionModal() {
+      const modal = document.getElementById("gpsPermissionModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function declineCaptainGpsPermission() {
+      closeGpsPermissionModal();
+      const toggle = document.getElementById("captainGpsToggle");
+      if (toggle) toggle.checked = false;
+      stopCaptainGps(true);
+    }
+
+    function acceptCaptainGpsPermission() {
+      closeGpsPermissionModal();
+      const toggle = document.getElementById("captainGpsToggle");
+      if (toggle) toggle.checked = true;
+      toggleCaptainGps(true);
+    }
+
+    async function publishLocationState(payload) {
+      remoteLocationState = payload;
+      renderUserLocationUI(payload);
+      try {
+        await fetch(LOCATION_NODE_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    async function stopCaptainGps(publishOff = true) {
+      if (gpsWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+      }
+      isGpsSharing = false;
+      const toggle = document.getElementById("captainGpsToggle");
+      const statusEl = document.getElementById("captainGpsStatus");
+      const subtext = document.getElementById("captainGpsSubtext");
+      if (toggle) toggle.checked = false;
+      if (statusEl) statusEl.classList.add("hidden");
+      if (subtext) subtext.textContent = "ലൊക്കേഷൻ ഷെയറിംഗ് ഓഫ് ആണ് (ഓൺ ചെയ്യാൻ ടോഗിൾ അമർത്തുക)";
+      if (publishOff) {
+        await publishLocationState({
+          active: false,
+          lat: null,
+          lng: null,
+          captainId: DEVICE_ID,
+          updatedAt: Date.now()
+        });
+      }
+    }
+
+    function toggleCaptainGps(enable) {
+      if (!enable) {
+        stopCaptainGps(true);
+        return;
+      }
+
+      if (!("geolocation" in navigator)) {
+        alert("ഈ ബ്രൗസറിൽ GPS ലൊക്കേഷൻ സപ്പോർട്ട് ചെയ്യുന്നില്ല.");
+        const toggle = document.getElementById("captainGpsToggle");
+        if (toggle) toggle.checked = false;
+        return;
+      }
+
+      const statusEl = document.getElementById("captainGpsStatus");
+      const coordsText = document.getElementById("captainGpsCoordsText");
+      const subtext = document.getElementById("captainGpsSubtext");
+
+      if (statusEl) statusEl.classList.remove("hidden");
+      if (coordsText) coordsText.textContent = "GPS അനുമതി തേടുന്നു...";
+      if (subtext) subtext.textContent = "ലൊക്കേഷൻ ലൈവായി പങ്കിടുന്നു";
+
+      if (gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+      }
+
+      gpsWatchId = navigator.geolocation.watchPosition(
+        (position) => {
+          isGpsSharing = true;
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const timeStr = new Date().toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          if (coordsText) {
+            coordsText.textContent = `ലൈവ്: ${lat.toFixed(5)}, ${lng.toFixed(5)} (${timeStr})`;
+          }
+          publishLocationState({
+            active: true,
+            lat: lat,
+            lng: lng,
+            timeLabel: timeStr,
+            captainId: DEVICE_ID,
+            updatedAt: Date.now()
+          });
+        },
+        (error) => {
+          const toggle = document.getElementById("captainGpsToggle");
+          if (toggle) toggle.checked = false;
+          if (statusEl) statusEl.classList.add("hidden");
+          if (subtext) subtext.textContent = "ലൊക്കേഷൻ അനുമതി ലഭിച്ചില്ല";
+          if (error.code === error.PERMISSION_DENIED) {
+            alert("ലൊക്കേഷൻ അനുമതി നിരസിച്ചു. ബ്രൗസർ സെറ്റിംഗ്സിൽ Location അനുവദിക്കുക.");
+          } else {
+            alert("ലൊക്കേഷൻ കണ്ടെത്താനായില്ല. ഫോണിൽ GPS / Location ഓൺ ആണെന്ന് ഉറപ്പാക്കുക.");
+          }
+          stopCaptainGps(true);
+        },
+        {
+          enableHighAccuracy: true,
+          maximumAge: 5000,
+          timeout: 15000
+        }
+      );
+    }
+
+    function renderUserLocationUI(data) {
+      const card = document.getElementById("userLocationCard");
+      const instruction = document.getElementById("userLocationInstruction");
+      const mapBtn = document.getElementById("openMapBtn");
+      if (!card || !instruction || !mapBtn) return;
+
+      if (isCaptain) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+
+      if (data && data.active && typeof data.lat === "number" && typeof data.lng === "number") {
+        card.classList.remove("off");
+        card.classList.add("active");
+        const timeSuffix = data.timeLabel ? ` (${data.timeLabel})` : "";
+        instruction.textContent = `കരോൾ ലൊക്കേഷൻ • മാപ്പിൽ കാണാൻ തുറക്കുക${timeSuffix}`;
+        mapBtn.href = `https://www.google.com/maps?q=${data.lat},${data.lng}`;
+        mapBtn.classList.remove("hidden");
+      } else {
+        card.classList.remove("active");
+        card.classList.add("off");
+        instruction.textContent = "ക്യാപ്റ്റൻ ലൊക്കേഷൻ ഓഫ് ചെയ്തിരിക്കുന്നു.";
+        mapBtn.classList.add("hidden");
+        mapBtn.href = "#";
+      }
+    }
+
+    async function pollLocationState() {
+      if (isCaptain && isGpsSharing) return;
+      try {
+        const res = await fetch(`${LOCATION_NODE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          remoteLocationState = data;
+          renderUserLocationUI(data);
+        } else {
+          renderUserLocationUI({ active: false });
+        }
+      } catch (e) {}
     }
 
     function toggleFollowMode() {
@@ -1682,11 +2295,13 @@
     function startLivePolling() {
       if (pollTimer) clearInterval(pollTimer);
       pollLiveState(true);
+      pollLocationState();
       pollTimer = setInterval(() => {
         if (isCaptain || isFollowingLive) {
           pollLiveState(false);
         }
-      }, 1800);
+        pollLocationState();
+      }, 2500);
     }
 
     let currentSongIndex = 0;
@@ -1948,17 +2563,7 @@
       }
     });
 
-    function dismissSplash() {
-      const splash = document.getElementById("welcomeSplash");
-      if (splash && !splash.classList.contains("fade-out")) {
-        splash.classList.add("fade-out");
-        setTimeout(() => splash.remove(), 500);
-      }
-    }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(dismissSplash, 2600);
-    });
 
     try {
       if (sessionStorage.getItem("carol_captain_auth") === "1") {
@@ -1993,51 +2598,11 @@
       }
     }
 
-    function configureSplashMessage() {
-      const todayKey = getTodayDateKeyIST();
-      const matchIdx = carolDates.findIndex((d) => d.dateLabel === todayKey);
-      const headingEl = document.getElementById("splashHeading");
-      const subEl = document.getElementById("splashSub");
-      const todayBox = document.getElementById("splashTodayRoute");
-
-      if (matchIdx !== -1) {
-        const item = carolDates[matchIdx];
-        selectedDateIndex = matchIdx;
-        if (headingEl) headingEl.textContent = "ഇന്നത്തെ റൂട്ട്";
-        if (subEl) subEl.textContent = `${item.dateLabel} (${item.day})`;
-        if (todayBox) {
-          todayBox.classList.remove("hidden");
-          if (item.greeting) {
-            todayBox.innerHTML = `
-              <div class="splash-today-meta">
-                <span>ദിവസം ${item.id}</span>
-                <span class="splash-today-pill">ഇന്ന്</span>
-              </div>
-              <div class="splash-today-line"><strong>🎄 ശുശ്രൂഷ:</strong> ${item.route}</div>
-              <div class="splash-today-line" style="font-weight:800; color:var(--primary);">✨ ${item.greeting}</div>
-            `;
-          } else {
-            todayBox.innerHTML = `
-              <div class="splash-today-meta">
-                <span>ദിവസം ${item.id}</span>
-                <span class="splash-today-pill">ഇന്ന്</span>
-              </div>
-              <div class="splash-today-line"><strong>🙏 നേതൃത്വം:</strong> ${item.leadership}</div>
-              <div class="splash-today-line"><strong>🗺️ റൂട്ട്:</strong> ${item.route}</div>
-            `;
-          }
-        }
-      } else {
-        if (headingEl) headingEl.textContent = "ഏവർക്കും സന്തോഷകരമായ ക്രിസ്തുമസ് ആശംസകൾ!";
-        if (subEl) subEl.textContent = "Happy Christmas 2026 🎶";
-        if (todayBox) {
-          todayBox.classList.add("hidden");
-          todayBox.innerHTML = "";
-        }
-      }
+    const todayKey = getTodayDateKeyIST();
+    const matchIdx = carolDates.findIndex((d) => d.dateLabel === todayKey);
+    if (matchIdx !== -1) {
+      selectedDateIndex = matchIdx;
     }
-
-    configureSplashMessage();
     renderInstructions();
     renderCarolDates();
     renderIndex();
