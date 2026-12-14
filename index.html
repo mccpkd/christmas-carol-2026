@@ -1122,9 +1122,19 @@
       transition: transform 0.1s ease;
     }
 
+    .open-map-btn.last-known {
+      background: linear-gradient(135deg, #b45309 0%, #78350f 100%);
+      border-color: #fde68a;
+      box-shadow: 0 3px 0 #451a03, 0 5px 12px rgba(120, 53, 15, 0.28);
+    }
+
     .open-map-btn:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #14532d;
+    }
+
+    .open-map-btn.last-known:active {
+      box-shadow: 0 1px 0 #451a03;
     }
 
     .captain-gps-panel {
@@ -2078,7 +2088,42 @@
       toggleCaptainGps(true);
     }
 
+    function saveLastRegisteredLocation(lat, lng, timeLabel, updatedAt) {
+      if (typeof lat !== "number" || typeof lng !== "number") return;
+      try {
+        localStorage.setItem("carol_last_location", JSON.stringify({
+          lat: lat,
+          lng: lng,
+          timeLabel: timeLabel || "",
+          updatedAt: updatedAt || Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function getLastRegisteredLocation(remoteData) {
+      if (remoteData && typeof remoteData.lat === "number" && typeof remoteData.lng === "number") {
+        return {
+          lat: remoteData.lat,
+          lng: remoteData.lng,
+          timeLabel: remoteData.timeLabel || "",
+          updatedAt: remoteData.updatedAt || null
+        };
+      }
+      try {
+        const raw = localStorage.getItem("carol_last_location");
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.lat === "number" && typeof parsed.lng === "number") {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
     async function publishLocationState(payload) {
+      if (payload && payload.active && typeof payload.lat === "number" && typeof payload.lng === "number") {
+        saveLastRegisteredLocation(payload.lat, payload.lng, payload.timeLabel, payload.updatedAt);
+      }
       remoteLocationState = payload;
       renderUserLocationUI(payload);
       try {
@@ -2103,10 +2148,12 @@
       if (statusEl) statusEl.classList.add("hidden");
       if (subtext) subtext.textContent = "ലൊക്കേഷൻ ഷെയറിംഗ് ഓഫ് ആണ് (ഓൺ ചെയ്യാൻ ടോഗിൾ അമർത്തുക)";
       if (publishOff) {
+        const lastKnown = getLastRegisteredLocation(remoteLocationState);
         await publishLocationState({
           active: false,
-          lat: null,
-          lng: null,
+          lat: lastKnown ? lastKnown.lat : null,
+          lng: lastKnown ? lastKnown.lng : null,
+          timeLabel: lastKnown ? lastKnown.timeLabel : "",
           captainId: DEVICE_ID,
           updatedAt: Date.now()
         });
@@ -2180,6 +2227,18 @@
       );
     }
 
+    function openLastRegisteredLocationLink(event, lat, lng, timeLabel) {
+      if (event) event.preventDefault();
+      const timeInfo = timeLabel ? ` (${timeLabel})` : "";
+      const proceed = confirm(
+        `⚠️ മുന്നറിയിപ്പ്: ഇത് ഇപ്പോഴത്തെ തത്സമയ (Current) ലൊക്കേഷൻ അല്ല, ലൊക്കേഷൻ ഓഫ് ആക്കുന്നതിന് മുമ്പ് രജിസ്റ്റർ ചെയ്ത അവസാന ലൊക്കേഷൻ${timeInfo} ആണ്.\n\nഅവസാനമായി രജിസ്റ്റർ ചെയ്ത ലൊക്കേഷൻ മാപ്പിൽ കാണണോ?`
+      );
+      if (proceed) {
+        const url = `https://www.google.com/maps?q=${lat},${lng}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
     function renderUserLocationUI(data) {
       const card = document.getElementById("userLocationCard");
       const instruction = document.getElementById("userLocationInstruction");
@@ -2193,18 +2252,46 @@
       card.classList.remove("hidden");
 
       if (data && data.active && typeof data.lat === "number" && typeof data.lng === "number") {
+        saveLastRegisteredLocation(data.lat, data.lng, data.timeLabel, data.updatedAt);
         card.classList.remove("off");
         card.classList.add("active");
+        mapBtn.classList.remove("last-known");
+        mapBtn.onclick = null;
         const timeSuffix = data.timeLabel ? ` (${data.timeLabel})` : "";
         instruction.textContent = `കരോൾ ലൊക്കേഷൻ • മാപ്പിൽ കാണാൻ തുറക്കുക${timeSuffix}`;
         mapBtn.href = `https://www.google.com/maps?q=${data.lat},${data.lng}`;
+        mapBtn.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+          <span>മാപ്പ്</span>
+        `;
         mapBtn.classList.remove("hidden");
       } else {
         card.classList.remove("active");
         card.classList.add("off");
-        instruction.textContent = "ക്യാപ്റ്റൻ ലൊക്കേഷൻ ഓഫ് ചെയ്തിരിക്കുന്നു.";
-        mapBtn.classList.add("hidden");
-        mapBtn.href = "#";
+        const lastKnown = getLastRegisteredLocation(data);
+        if (lastKnown) {
+          const timeSuffix = lastKnown.timeLabel ? ` (${lastKnown.timeLabel})` : "";
+          instruction.textContent = `ലൊക്കേഷൻ ഓഫ് • അവസാന ലൊക്കേഷൻ കാണാം${timeSuffix}`;
+          mapBtn.href = `https://www.google.com/maps?q=${lastKnown.lat},${lastKnown.lng}`;
+          mapBtn.classList.add("last-known");
+          mapBtn.classList.remove("hidden");
+          mapBtn.innerHTML = `
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>അവസാന ലൊക്കേഷൻ</span>
+          `;
+          mapBtn.onclick = (e) => openLastRegisteredLocationLink(e, lastKnown.lat, lastKnown.lng, lastKnown.timeLabel);
+        } else {
+          instruction.textContent = "ലൊക്കേഷൻ ഓഫ്";
+          mapBtn.classList.add("hidden");
+          mapBtn.classList.remove("last-known");
+          mapBtn.onclick = null;
+          mapBtn.href = "#";
+        }
       }
     }
 
