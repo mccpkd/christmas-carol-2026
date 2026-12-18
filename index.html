@@ -1348,6 +1348,330 @@
       box-shadow: 0 3px 0 #29030b;
     }
 
+    /* Captain-Only Daily Route & Stop Log */
+    .captain-log-section {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1.5px dashed rgba(217, 119, 6, 0.45);
+    }
+
+    .captain-log-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .captain-log-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #4a0817;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .captain-log-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .captain-date-select {
+      background: #ffffff;
+      color: #4a0817;
+      border: 1px solid rgba(217, 119, 6, 0.65);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    .captain-log-btn {
+      background: #fffbeb;
+      color: #78350f;
+      border: 1px solid #d97706;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .captain-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .captain-stat-box {
+      background: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .captain-stat-val {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #7f1029;
+      line-height: 1.25;
+    }
+
+    .captain-stat-lbl {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #6e4750;
+      margin-top: 2px;
+    }
+
+    .captain-stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 270px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .captain-stop-item {
+      background: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-left: 4px solid #15803d;
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .captain-stop-item.ongoing {
+      border-left-color: #d97706;
+      background: #fffdf5;
+    }
+
+    .captain-stop-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .captain-stop-place {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #24070e;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .captain-stop-meta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6e4750;
+      margin-top: 2px;
+    }
+
+    .captain-stop-map {
+      background: #ecfdf5;
+      color: #166534;
+      border: 1px solid #86efac;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .captain-empty-log {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6e4750;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px dashed rgba(217, 119, 6, 0.45);
+      border-radius: 11px;
+      padding: 10px;
+    }
+
+    body.night-mode .captain-log-title {
+      color: #fde68a;
+    }
+
+    body.night-mode .captain-date-select,
+    body.night-mode .captain-stat-box,
+    body.night-mode .captain-stop-item {
+      background: #140f12;
+      color: #fff9ed;
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    body.night-mode .captain-stat-val {
+      color: #ffd98e;
+    }
+
+    body.night-mode .captain-stat-lbl,
+    body.night-mode .captain-stop-meta,
+    body.night-mode .captain-empty-log {
+      color: #d6c5b8;
+    }
+
+    body.night-mode .captain-stop-place {
+      color: #fff9ed;
+    }
+
+    body.night-mode .captain-empty-log {
+      background: #140f12;
+    }
+
+    /* Captain-Only Time Lost Status Report */
+    .time-lost-report-box {
+      margin-top: 12px;
+      padding: 10px 11px;
+      background: #fff8f6;
+      border: 1px solid rgba(185, 28, 28, 0.32);
+      border-left: 4px solid #b91c1c;
+      border-radius: 12px;
+    }
+
+    .time-lost-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .time-lost-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    .time-lost-summary-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tl-pill {
+      background: #ffffff;
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #7f1d1d;
+    }
+
+    .tl-pill.total-lost {
+      background: #fee2e2;
+      border-color: #ef4444;
+      font-weight: 800;
+    }
+
+    .time-lost-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .time-lost-item {
+      background: #ffffff;
+      border: 1px solid rgba(185, 28, 28, 0.2);
+      border-radius: 9px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .time-lost-item.transit-gap {
+      border-left: 3.5px solid #d97706;
+    }
+
+    .time-lost-item.long-halt {
+      border-left: 3.5px solid #dc2626;
+    }
+
+    .tl-item-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tl-item-title {
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: #24070e;
+      line-height: 1.3;
+    }
+
+    .tl-item-meta {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #6e4750;
+      margin-top: 2px;
+    }
+
+    .tl-badge {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .tl-badge.transit {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    body.night-mode .time-lost-report-box {
+      background: #1b1113;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    body.night-mode .time-lost-title {
+      color: #fca5a5;
+    }
+
+    body.night-mode .tl-pill,
+    body.night-mode .time-lost-item {
+      background: #140f12;
+      color: #fde8e8;
+      border-color: rgba(248, 113, 113, 0.3);
+    }
+
+    body.night-mode .tl-pill.total-lost {
+      background: #3b1216;
+      color: #fecaca;
+    }
+
+    body.night-mode .tl-item-title {
+      color: #fff9ed;
+    }
+
+    body.night-mode .tl-item-meta {
+      color: #d6c5b8;
+    }
+
     /* Night mode overrides for Location Card & Captain GPS Panel */
     body.night-mode .location-card {
       background: #1a1417;
@@ -1407,6 +1731,193 @@
       color: #a7f3d0;
     }
 
+  
+    /* Admin Panel Styling */
+    .admin-panel {
+      background: linear-gradient(180deg, #fffdf7 0%, #f7ebd7 100%);
+      color: var(--text);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(24, 2, 7, 0.45);
+      animation: fadeSlide 0.18s ease-out;
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid rgba(212, 175, 55, 0.7);
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, #8b122d 0%, #4d0818 100%);
+      color: #fffdf7;
+      border-color: var(--gold-light);
+    }
+
+    .admin-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .admin-card h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 9px;
+    }
+
+    .admin-field {
+      margin-bottom: 9px;
+    }
+
+    .admin-field label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .admin-field input,
+    .admin-field textarea,
+    .admin-field select {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      border: 1.5px solid rgba(127, 16, 41, 0.28);
+      border-radius: 10px;
+      background: #fffdf9;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .admin-field textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .admin-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .admin-btn {
+      background: linear-gradient(135deg, #8b122d 0%, #4d0818 100%);
+      color: #fffdf7;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-btn.secondary {
+      background: #f8e5e9;
+      color: var(--primary);
+      border-color: rgba(127, 16, 41, 0.35);
+    }
+
+    .admin-btn.danger {
+      background: #991b1b;
+      color: #ffffff;
+      border-color: #fca5a5;
+    }
+
+    .admin-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      background: #fffdf9;
+      font-size: 0.86rem;
+    }
+
+    .admin-list-item-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .admin-mini-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .admin-mini-btn {
+      background: #f8e5e9;
+      color: var(--primary);
+      border: 1px solid rgba(127, 16, 41, 0.3);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .admin-mini-btn.del {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    body.night-mode .admin-panel {
+      background: #161013;
+      color: #fff9ed;
+    }
+
+    body.night-mode .admin-card,
+    body.night-mode .admin-list-item {
+      background: #1e161a;
+      color: #fff9ed;
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    body.night-mode .admin-card h4 {
+      color: #ffd98e;
+    }
+
+    body.night-mode .admin-field input,
+    body.night-mode .admin-field textarea,
+    body.night-mode .admin-field select {
+      background: #140f12;
+      color: #fff9ed;
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    body.night-mode .admin-list-item-text {
+      color: #fff9ed;
+    }
+
   </style>
 </head>
 <body>
@@ -1454,6 +1965,7 @@
         </div>
       </div>
 
+
       <!-- CAPTAIN GPS LOCATION CONTROL (Visible when Captain Mode is active) -->
       <div id="captainGpsPanel" class="captain-gps-panel hidden" aria-live="polite">
         <div class="captain-gps-row">
@@ -1478,6 +1990,163 @@
           <span class="gps-pulse-dot"></span>
           <span id="captainGpsCoordsText">ലൊക്കേഷൻ അപ്ഡേറ്റ് ചെയ്യുന്നു...</span>
         </div>
+
+        <!-- CAPTAIN-ONLY DAILY ROUTE, PLACES & 1+ MIN STOPS LOG -->
+        <div id="captainRouteLogSection" class="captain-log-section">
+          <div class="captain-log-header">
+            <div class="captain-log-title">👑 ക്യാപ്റ്റൻ റൂട്ട് &amp; സ്റ്റോപ്പ് രേഖ (1+ മിനിറ്റ്)</div>
+            <div class="captain-log-controls">
+              <select id="captainLogDateSelect" class="captain-date-select" onchange="onCaptainLogDateChange(this.value)" aria-label="തീയതി തിരഞ്ഞെടുക്കുക"></select>
+              <button type="button" class="captain-log-btn" onclick="openCaptainFullRouteMap()">🗺️ മുഴുവൻ റൂട്ട്</button>
+            </div>
+          </div>
+
+          <div class="captain-stats-grid">
+            <div class="captain-stat-box">
+              <span id="statDistanceVal" class="captain-stat-val">0.00 km</span>
+              <span class="captain-stat-lbl">സഞ്ചരിച്ച ദൂരം</span>
+            </div>
+            <div class="captain-stat-box">
+              <span id="statStopsCountVal" class="captain-stat-val">0</span>
+              <span class="captain-stat-lbl">നിന്ന സ്ഥലങ്ങൾ (1+ മി.)</span>
+            </div>
+            <div class="captain-stat-box">
+              <span id="statTotalStopTimeVal" class="captain-stat-val">0 മി.</span>
+              <span class="captain-stat-lbl">ആകെ നിന്ന സമയം</span>
+            </div>
+          </div>
+
+          <div id="captainStopsList" class="captain-stops-list">
+            <div class="captain-empty-log">ഇന്ന് 1 മിനിറ്റിൽ കൂടുതൽ നിന്ന സ്ഥലങ്ങൾ ഇതുവരെ രേഖപ്പെടുത്തിയിട്ടില്ല.</div>
+          </div>
+
+        </div>
+
+        <!-- ADMIN PANEL ACCESS (Inside Captain Panel Only) -->
+        <div class="captain-admin-trigger-row" style="margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed rgba(217, 119, 6, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span style="font-size: 0.84rem; font-weight: 800; color: #4a0817;">⚙️ അഡ്മിൻ പാനൽ (ഗാനങ്ങൾ, തീയതി, നിർദേശങ്ങൾ, ടൈം ലോസ്റ്റ്)</span>
+          <button id="adminBtn" class="sync-pill" onclick="toggleAdminAuth()">⚙️ അഡ്മിൻ</button>
+        </div>
+      <!-- ADMIN PANEL (Password: 6789) -->
+      <section id="adminPanel" class="admin-panel hidden" style="margin-top: 12px; margin-bottom: 0;" aria-live="polite">
+        <div class="panel-header">
+          <div class="panel-title">⚙️ അഡ്മിൻ പാനൽ (Admin Panel)</div>
+          <button class="close-panel-btn" onclick="logoutAdmin()">🔒 ലോഗൗട്ട്</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button id="adminTabSongsBtn" class="admin-tab-btn active" onclick="switchAdminTab('songs')">🎵 ഗാനങ്ങൾ</button>
+          <button id="adminTabDatesBtn" class="admin-tab-btn" onclick="switchAdminTab('dates')">📅 തീയതി &amp; റൂട്ട്</button>
+          <button id="adminTabInstBtn" class="admin-tab-btn" onclick="switchAdminTab('instructions')">📋 നിർദേശങ്ങൾ</button>
+          <button id="adminTabTimeLostBtn" class="admin-tab-btn" onclick="switchAdminTab('timelost')">⏳ ടൈം ലോസ്റ്റ്</button>
+        </div>
+
+        <!-- TAB 1: SONGS MANAGER -->
+        <div id="adminSongsTab">
+          <div class="admin-card">
+            <h4 id="adminSongFormTitle">➕ പുതിയ ഗാനം ചേർക്കുക / തിരുത്തുക</h4>
+            <input type="hidden" id="adminEditSongOrigNum" value="" />
+            <div class="admin-field">
+              <label for="adminSongNum">ഗാന നമ്പർ (Number)</label>
+              <input type="number" id="adminSongNum" min="1" placeholder="ഉദാ: 44" />
+            </div>
+            <div class="admin-field">
+              <label for="adminSongTitle">ഗാനത്തിന്റെ പേര് (Title)</label>
+              <input type="text" id="adminSongTitle" placeholder="ഗാനത്തിന്റെ ആദ്യ വരി / പേര്" />
+            </div>
+            <div class="admin-field">
+              <label for="adminSongLyrics">വരികൾ (Lyrics)</label>
+              <textarea id="adminSongLyrics" placeholder="ഗാനത്തിന്റെ പൂർണ്ണമായ വരികൾ ഇവിടെ നൽകുക..."></textarea>
+            </div>
+            <div class="admin-btn-row">
+              <button type="button" class="admin-btn" onclick="adminSaveSong()">💾 ഗാനം സേവ് ചെയ്യുക</button>
+              <button type="button" class="admin-btn secondary" onclick="adminResetSongForm()">പുതിയത് (Clear)</button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h4>📚 നിലവിലുള്ള ഗാനങ്ങൾ (<span id="adminSongCount">0</span>)</h4>
+            <div id="adminSongsList" style="max-height: 260px; overflow-y: auto;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CAROL DATES & ROUTES MANAGER -->
+        <div id="adminDatesTab" class="hidden">
+          <div class="admin-card">
+            <h4>📅 കരോൾ തീയതി & റൂട്ട് തിരുത്തുക</h4>
+            <div class="admin-field">
+              <label for="adminDateSelect">ദിവസം തിരഞ്ഞെടുക്കുക</label>
+              <select id="adminDateSelect" onchange="adminLoadDateForm(this.value)"></select>
+            </div>
+            <div class="admin-field">
+              <label for="adminDateLabel">തീയതി (DD/MM/YYYY)</label>
+              <input type="text" id="adminDateLabel" />
+            </div>
+            <div class="admin-field">
+              <label for="adminDateDay">ദിവസം (Day)</label>
+              <input type="text" id="adminDateDay" />
+            </div>
+            <div class="admin-field">
+              <label for="adminDateLeadership">നേതൃത്വം (Leadership)</label>
+              <input type="text" id="adminDateLeadership" />
+            </div>
+            <div class="admin-field">
+              <label for="adminDateRoute">റൂട്ട് / വിവരങ്ങൾ (Route)</label>
+              <textarea id="adminDateRoute" style="min-height: 80px;"></textarea>
+            </div>
+            <div class="admin-btn-row">
+              <button type="button" class="admin-btn" onclick="adminSaveDate()">💾 തീയതി & റൂട്ട് സേവ് ചെയ്യുക</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: INSTRUCTIONS & CONTROLS MANAGER -->
+        <div id="adminInstTab" class="hidden">
+          <div class="admin-card">
+            <h4>📋 പുതിയ നിർദേശം ചേർക്കുക</h4>
+            <div class="admin-field">
+              <label for="adminNewInstText">നിർദേശം</label>
+              <input type="text" id="adminNewInstText" placeholder="പുതിയ കരോൾ നിർദേശം എഴുതുക..." />
+            </div>
+            <div class="admin-btn-row">
+              <button type="button" class="admin-btn" onclick="adminAddInstruction()">➕ നിർദേശം ചേർക്കുക</button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h4>📝 നിർദേശങ്ങളുടെ പട്ടിക</h4>
+            <div id="adminInstList" style="max-height: 240px; overflow-y: auto;"></div>
+          </div>
+
+          <div class="admin-card">
+            <h4>🛠️ സിസ്റ്റം & ലൈവ് നിയന്ത്രണങ്ങൾ</h4>
+            <div class="admin-btn-row">
+              <button type="button" class="admin-btn secondary" onclick="adminForceClearLiveLock()">🔓 ക്യാപ്റ്റൻ ലോക്ക് ഒഴിവാക്കുക</button>
+              <button type="button" class="admin-btn danger" onclick="adminResetAllCustomizations()">♻️ ഡിഫോൾട്ട് ഡാറ്റ പുനഃസ്ഥാപിക്കുക</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: TIME LOST STATUS REPORT -->
+        <div id="adminTimeLostTab" class="hidden">
+          <div class="admin-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <h4 style="margin-bottom:0;">⏳ സമയം നഷ്ടപ്പെട്ടതിന്റെ സ്റ്റാറ്റസ് റിപ്പോർട്ട് (Time Lost Report)</h4>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <select id="adminTimeLostDateSelect" class="captain-date-select" onchange="onAdminTimeLostDateChange(this.value)" aria-label="റിപ്പോർട്ട് തീയതി"></select>
+                <button type="button" class="captain-log-btn" onclick="refreshAdminTimeLostReport()">🔄 പുതുക്കുക</button>
+              </div>
+            </div>
+            <div id="captainTimeLostSection" class="time-lost-report-box" style="margin-top:6px;">
+              <div id="captainTimeLostSummary" class="time-lost-summary-pills"></div>
+              <div id="captainTimeLostList" class="time-lost-list">
+                <div class="captain-empty-log">സമയം നഷ്ടപ്പെട്ട വിവരങ്ങൾ ലഭ്യമാകുമ്പോൾ ഇവിടെ കാണാം.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       </div>
 
       <!-- USER CAROL LOCATION CARD -->
@@ -1543,6 +2212,15 @@
 
     <!-- SINGLE SONG VIEW -->
     <section id="songView" class="hidden">
+      <div id="songLiveToggleBar" class="live-sync-bar" style="margin-bottom: 12px;">
+        <div class="live-sync-status">
+          <span id="songLiveDot" class="live-dot active"></span>
+          <span id="songLiveStatusText">📡 ലൈവ് ഓൺ — ക്യാപ്റ്റൻ ഗാനം</span>
+        </div>
+        <div class="live-sync-actions">
+          <button id="songFollowToggleBtn" class="sync-pill live-on" onclick="toggleFollowMode()">📡 ലൈവ് ഓൺ</button>
+        </div>
+      </div>
       <div id="songCaptainBanner" class="captain-banner hidden">
         <span id="songCaptainBannerText">👑 സോങ് ക്യാപ്റ്റൻ മോഡ് സജീവം — ഈ ഗാനം എല്ലാവരിലും കാണാം</span>
         <button class="sync-pill" onclick="showIndex()">എല്ലാ നമ്പറുകളും</button>
@@ -1907,6 +2585,8 @@
 
     const FIREBASE_DB_URL = "https://carol-songbook-2026-default-rtdb.asia-southeast1.firebasedatabase.app";
     const CAPTAIN_PIN = "9876";
+    const ADMIN_PIN = "6789";
+    const ADMIN_CONFIG_NODE_URL = `${FIREBASE_DB_URL}/carol2026/adminConfig.json`;
     const LIVE_NODE_URL = `${FIREBASE_DB_URL}/carol2026/liveState.json`;
     const LOCATION_NODE_URL = `${FIREBASE_DB_URL}/carol2026/liveLocation.json`;
 
@@ -1932,7 +2612,20 @@
     let pollTimer = null;
     let gpsWatchId = null;
     let isGpsSharing = false;
-    let remoteLocationState = { active: false, lat: null, lng: null, updatedAt: null };
+    let remoteLocationState = { active: false, lat: null, lng: null, updatedAt: null, trail: [] };
+    let captainMovementTrail = [];
+    const TRAIL_NODE_URL = `${FIREBASE_DB_URL}/carol2026/liveTrail.json`;
+    const CAPTAIN_LOGS_NODE_URL = `${FIREBASE_DB_URL}/carol2026/captainLogs`;
+    const STOP_RADIUS_METERS = 22;
+    const MIN_STOP_DURATION_MS = 60 * 1000;
+    const MIN_MOVE_STEP_METERS = 6;
+    const MAX_REALISTIC_SPEED_MPS = 28; // ~100 km/h cap to ignore GPS teleport glitches
+
+    let wakeLockSentinel = null;
+    let activeStopCandidate = null;
+    let selectedCaptainLogDate = null;
+    let lastAcceptedDistancePoint = null;
+    const placeNameCache = {};
 
     function updateSyncUI() {
       const dot = document.getElementById("liveDot");
@@ -1954,6 +2647,7 @@
         if (banner) banner.classList.remove("hidden");
         if (gpsPanel) gpsPanel.classList.remove("hidden");
         if (userLocCard) userLocCard.classList.add("hidden");
+        loadCaptainDayLog(getTodayIsoIST());
       } else {
         followBtn.classList.remove("hidden");
         captainBtn.textContent = "🔐 ക്യാപ്റ്റൻ";
@@ -1974,6 +2668,31 @@
           statusText.textContent = "⏸️ ലൈവ് പോസ് ചെയ്തു (സ്വതന്ത്രമായി കാണുന്നു)";
           followBtn.textContent = "📡 ലൈവ് ഓഫ്";
           followBtn.className = "sync-pill";
+        }
+      }
+
+      const songLiveBar = document.getElementById("songLiveToggleBar");
+      const songLiveDot = document.getElementById("songLiveDot");
+      const songLiveStatusText = document.getElementById("songLiveStatusText");
+      const songFollowBtn = document.getElementById("songFollowToggleBtn");
+      if (songLiveBar && songLiveDot && songLiveStatusText && songFollowBtn) {
+        if (isCaptain) {
+          songLiveBar.classList.add("hidden");
+        } else {
+          songLiveBar.classList.remove("hidden");
+          if (isFollowingLive) {
+            songLiveDot.className = "live-dot active";
+            songLiveStatusText.textContent = lastRemoteSongNum
+              ? `📡 ലൈവ് ഓൺ — ക്യാപ്റ്റൻ ഗാനം #${lastRemoteSongNum}`
+              : "📡 ലൈവ് ഓൺ — ക്യാപ്റ്റനായി കാത്തിരിക്കുന്നു";
+            songFollowBtn.textContent = "📡 ലൈവ് ഓൺ";
+            songFollowBtn.className = "sync-pill live-on";
+          } else {
+            songLiveDot.className = "live-dot";
+            songLiveStatusText.textContent = "⏸️ ലൈവ് പോസ് ചെയ്തു (സ്വതന്ത്രമായി കാണുന്നു)";
+            songFollowBtn.textContent = "📡 ലൈവ് ഓഫ്";
+            songFollowBtn.className = "sync-pill";
+          }
         }
       }
     }
@@ -2135,11 +2854,39 @@
       } catch (e) {}
     }
 
+    async function requestScreenWakeLock() {
+      try {
+        if ("wakeLock" in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
+        }
+      } catch (e) {}
+    }
+
+    async function releaseScreenWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && isCaptain && isGpsSharing) {
+        requestScreenWakeLock();
+      }
+    });
+
     async function stopCaptainGps(publishOff = true) {
       if (gpsWatchId !== null && navigator.geolocation) {
         navigator.geolocation.clearWatch(gpsWatchId);
         gpsWatchId = null;
       }
+      await finalizeActiveStopIfQualified(Date.now());
+      activeStopCandidate = null;
+      lastAcceptedDistancePoint = null;
+      releaseScreenWakeLock();
       isGpsSharing = false;
       const toggle = document.getElementById("captainGpsToggle");
       const statusEl = document.getElementById("captainGpsStatus");
@@ -2181,6 +2928,7 @@
       if (coordsText) coordsText.textContent = "GPS അനുമതി തേടുന്നു...";
       if (subtext) subtext.textContent = "ലൊക്കേഷൻ ലൈവായി പങ്കിടുന്നു";
 
+      requestScreenWakeLock();
       if (gpsWatchId !== null) {
         navigator.geolocation.clearWatch(gpsWatchId);
       }
@@ -2190,18 +2938,19 @@
           isGpsSharing = true;
           const lat = position.coords.latitude;
           const lng = position.coords.longitude;
+          const heading = typeof position.coords.heading === "number" && !Number.isNaN(position.coords.heading) ? position.coords.heading : null;
+          const speed = typeof position.coords.speed === "number" && !Number.isNaN(position.coords.speed) ? position.coords.speed : null;
           const timeStr = new Date().toLocaleTimeString("en-IN", {
             timeZone: "Asia/Kolkata",
             hour: "2-digit",
             minute: "2-digit"
           });
-          if (coordsText) {
-            coordsText.textContent = `ലൈവ്: ${lat.toFixed(5)}, ${lng.toFixed(5)} (${timeStr})`;
-          }
-          publishLocationState({
+          updateCaptainMovementAndMap({
             active: true,
             lat: lat,
             lng: lng,
+            heading: heading,
+            speed: speed,
             timeLabel: timeStr,
             captainId: DEVICE_ID,
             updatedAt: Date.now()
@@ -2239,6 +2988,535 @@
       }
     }
 
+    function haversineMeters(a, b) {
+      if (!a || !b) return 0;
+      const R = 6371000;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(b.lat - a.lat);
+      const dLng = toRad(b.lng - a.lng);
+      const h =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+    }
+
+    function computeBearingLabel(prev, curr) {
+      if (!prev || !curr) return "";
+      const dist = haversineMeters(prev, curr);
+      if (dist < 8) return "സ്ഥിരമായി നിൽക്കുന്നു";
+      const toRad = (d) => (d * Math.PI) / 180;
+      const toDeg = (r) => (r * 180) / Math.PI;
+      const y = Math.sin(toRad(curr.lng - prev.lng)) * Math.cos(toRad(curr.lat));
+      const x =
+        Math.cos(toRad(prev.lat)) * Math.sin(toRad(curr.lat)) -
+        Math.sin(toRad(prev.lat)) * Math.cos(toRad(curr.lat)) * Math.cos(toRad(curr.lng - prev.lng));
+      const brng = (toDeg(Math.atan2(y, x)) + 360) % 360;
+      const dirs = ["വടക്ക്", "വടക്ക്-കിഴക്ക്", "കിഴക്ക്", "തെക്ക്-കിഴക്ക്", "തെക്ക്", "തെക്ക്-പടിഞ്ഞാറ്", "പടിഞ്ഞാറ്", "വടക്ക്-പടിഞ്ഞാറ്"];
+      const dirName = dirs[Math.round(brng / 45) % 8];
+      const distText = dist >= 1000 ? `${(dist / 1000).toFixed(2)} km` : `${Math.round(dist)} m`;
+      return `${dirName} ദിശയിൽ (${distText} നീങ്ങി)`;
+    }
+
+    function buildCaptainMovementMapUrl(points, currentPoint) {
+      const valid = (Array.isArray(points) ? points : []).filter(
+        (p) => p && typeof p.lat === "number" && typeof p.lng === "number"
+      );
+      if (valid.length >= 2) {
+        const start = valid[0];
+        const dest = currentPoint || valid[valid.length - 1];
+        const waypoints = valid.slice(1, -1).slice(-6).map((p) => `${p.lat},${p.lng}`).join("|");
+        const wpParam = waypoints ? `&waypoints=${encodeURIComponent(waypoints)}` : "";
+        return `https://www.google.com/maps/dir/?api=1&origin=${start.lat},${start.lng}&destination=${dest.lat},${dest.lng}${wpParam}&travelmode=walking`;
+      }
+      if (currentPoint && typeof currentPoint.lat === "number" && typeof currentPoint.lng === "number") {
+        return `https://www.google.com/maps?q=${currentPoint.lat},${currentPoint.lng}`;
+      }
+      return "#";
+    }
+
+    function updateCaptainMovementAndMap(point) {
+      if (!point || typeof point.lat !== "number" || typeof point.lng !== "number") return;
+      const lastPt = captainMovementTrail.length ? captainMovementTrail[captainMovementTrail.length - 1] : null;
+      if (!lastPt || haversineMeters(lastPt, point) >= 4) {
+        captainMovementTrail.push({ lat: point.lat, lng: point.lng, timeLabel: point.timeLabel, updatedAt: point.updatedAt });
+        if (captainMovementTrail.length > 25) {
+          captainMovementTrail = captainMovementTrail.slice(-25);
+        }
+      }
+      const prevPt = captainMovementTrail.length >= 2 ? captainMovementTrail[captainMovementTrail.length - 2] : null;
+      const movementDesc = computeBearingLabel(prevPt, point);
+      const mapUrl = buildCaptainMovementMapUrl(captainMovementTrail, point);
+
+      const coordsText = document.getElementById("captainGpsCoordsText");
+      if (coordsText) {
+        const movePart = movementDesc ? ` • ${movementDesc}` : "";
+        coordsText.textContent = `ലൈവ്: ${point.lat.toFixed(5)}, ${point.lng.toFixed(5)} (${point.timeLabel})${movePart}`;
+      }
+
+      publishLocationState({
+        ...point,
+        movementDesc,
+        mapUrl,
+        trail: captainMovementTrail
+      });
+
+      recordCaptainAnalyticsPoint(point);
+    }
+
+    function getTodayIsoIST() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Kolkata",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(new Date());
+        const map = {};
+        parts.forEach((p) => { map[p.type] = p.value; });
+        return `${map.year}-${map.month}-${map.day}`;
+      } catch (e) {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function formatTimeIST(ts) {
+      return new Date(ts).toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function formatDurationMl(ms) {
+      const totalMins = Math.max(1, Math.round(ms / 60000));
+      if (totalMins < 60) return `${totalMins} മിനിറ്റ്`;
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      return mins > 0 ? `${hrs} മണിക്കൂർ ${mins} മി.` : `${hrs} മണിക്കൂർ`;
+    }
+
+    function getLocalCaptainLogs() {
+      try {
+        const raw = localStorage.getItem("carol_captain_daily_logs");
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalCaptainLogs(allLogs) {
+      try {
+        localStorage.setItem("carol_captain_daily_logs", JSON.stringify(allLogs));
+      } catch (e) {}
+    }
+
+    function ensureDayLog(allLogs, dateKey) {
+      if (!allLogs[dateKey]) {
+        allLogs[dateKey] = {
+          date: dateKey,
+          distanceMeters: 0,
+          stops: [],
+          path: [],
+          updatedAt: Date.now()
+        };
+      }
+      if (!Array.isArray(allLogs[dateKey].stops)) allLogs[dateKey].stops = [];
+      if (!Array.isArray(allLogs[dateKey].path)) allLogs[dateKey].path = [];
+      if (typeof allLogs[dateKey].distanceMeters !== "number") allLogs[dateKey].distanceMeters = 0;
+      return allLogs[dateKey];
+    }
+
+    async function persistCaptainDayLogToFirebase(dateKey, dayLog) {
+      if (!isCaptain) return;
+      try {
+        await fetch(`${CAPTAIN_LOGS_NODE_URL}/${dateKey}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dayLog)
+        });
+      } catch (e) {}
+    }
+
+    async function resolvePlaceLabel(lat, lng) {
+      const cacheKey = `${lat.toFixed(4)},${lng.toFixed(4)}`;
+      if (placeNameCache[cacheKey]) return placeNameCache[cacheKey];
+      const fallback = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+      try {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=17&accept-language=ml,en`;
+        const res = await fetch(url, { headers: { "Accept": "application/json" } });
+        if (!res.ok) return fallback;
+        const data = await res.json();
+        const addr = data && data.address ? data.address : {};
+        const parts = [
+          addr.amenity || addr.building || addr.house_name || addr.road || addr.neighbourhood || addr.suburb || addr.hamlet,
+          addr.village || addr.town || addr.city_district || addr.city
+        ].filter(Boolean);
+        const label = parts.length ? parts.slice(0, 2).join(", ") : (data.name || fallback);
+        placeNameCache[cacheKey] = label;
+        return label;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function finalizeActiveStopIfQualified(endTs) {
+      if (!activeStopCandidate) return;
+      const durationMs = endTs - activeStopCandidate.startTs;
+      if (durationMs < MIN_STOP_DURATION_MS) return;
+
+      const dateKey = activeStopCandidate.dateKey || getTodayIsoIST();
+      const allLogs = getLocalCaptainLogs();
+      const dayLog = ensureDayLog(allLogs, dateKey);
+
+      const existingIdx = dayLog.stops.findIndex((s) => s.id === activeStopCandidate.id);
+      const placeName = activeStopCandidate.placeName || await resolvePlaceLabel(activeStopCandidate.lat, activeStopCandidate.lng);
+
+      const stopEntry = {
+        id: activeStopCandidate.id,
+        lat: activeStopCandidate.lat,
+        lng: activeStopCandidate.lng,
+        placeName: placeName,
+        startTs: activeStopCandidate.startTs,
+        endTs: endTs,
+        startTime: formatTimeIST(activeStopCandidate.startTs),
+        endTime: formatTimeIST(endTs),
+        durationMs: durationMs,
+        durationLabel: formatDurationMl(durationMs)
+      };
+
+      if (existingIdx !== -1) {
+        dayLog.stops[existingIdx] = stopEntry;
+      } else {
+        dayLog.stops.push(stopEntry);
+      }
+      dayLog.updatedAt = Date.now();
+      saveLocalCaptainLogs(allLogs);
+      renderCaptainLogUI(dateKey, dayLog);
+      persistCaptainDayLogToFirebase(dateKey, dayLog);
+    }
+
+    async function recordCaptainAnalyticsPoint(point) {
+      if (!isCaptain || !point || typeof point.lat !== "number" || typeof point.lng !== "number") return;
+      const now = point.updatedAt || Date.now();
+      const dateKey = getTodayIsoIST();
+      const allLogs = getLocalCaptainLogs();
+      const dayLog = ensureDayLog(allLogs, dateKey);
+
+      // 1. Accumulate distance (filtering GPS jitter & unrealistic jumps)
+      if (lastAcceptedDistancePoint) {
+        const stepMeters = haversineMeters(lastAcceptedDistancePoint, point);
+        const dtSec = Math.max(1, (now - lastAcceptedDistancePoint.ts) / 1000);
+        const speedMps = stepMeters / dtSec;
+        if (stepMeters >= MIN_MOVE_STEP_METERS && speedMps <= MAX_REALISTIC_SPEED_MPS) {
+          dayLog.distanceMeters += stepMeters;
+          lastAcceptedDistancePoint = { lat: point.lat, lng: point.lng, ts: now };
+          if (dayLog.path.length === 0 || haversineMeters(dayLog.path[dayLog.path.length - 1], point) >= 15) {
+            dayLog.path.push({ lat: point.lat, lng: point.lng, ts: now });
+            if (dayLog.path.length > 200) dayLog.path = dayLog.path.slice(-200);
+          }
+        }
+      } else {
+        lastAcceptedDistancePoint = { lat: point.lat, lng: point.lng, ts: now };
+        if (dayLog.path.length === 0) {
+          dayLog.path.push({ lat: point.lat, lng: point.lng, ts: now });
+        }
+      }
+
+      // 2. Detect stays > 1 minute within STOP_RADIUS_METERS
+      if (!activeStopCandidate) {
+        activeStopCandidate = {
+          id: `stop_${now}`,
+          dateKey: dateKey,
+          lat: point.lat,
+          lng: point.lng,
+          startTs: now,
+          lastTs: now,
+          placeName: null
+        };
+      } else {
+        const distFromAnchor = haversineMeters(activeStopCandidate, point);
+        if (distFromAnchor <= STOP_RADIUS_METERS) {
+          activeStopCandidate.lastTs = now;
+          const stayedMs = now - activeStopCandidate.startTs;
+          if (stayedMs >= MIN_STOP_DURATION_MS) {
+            if (!activeStopCandidate.placeName) {
+              activeStopCandidate.placeName = await resolvePlaceLabel(activeStopCandidate.lat, activeStopCandidate.lng);
+            }
+            const liveStop = {
+              id: activeStopCandidate.id,
+              lat: activeStopCandidate.lat,
+              lng: activeStopCandidate.lng,
+              placeName: activeStopCandidate.placeName,
+              startTs: activeStopCandidate.startTs,
+              endTs: now,
+              startTime: formatTimeIST(activeStopCandidate.startTs),
+              endTime: "ഇപ്പോൾ തുടരുന്നു",
+              durationMs: stayedMs,
+              durationLabel: formatDurationMl(stayedMs),
+              ongoing: true
+            };
+            const idx = dayLog.stops.findIndex((s) => s.id === liveStop.id);
+            if (idx !== -1) dayLog.stops[idx] = liveStop;
+            else dayLog.stops.push(liveStop);
+          }
+        } else {
+          // Captain moved away from the spot; save if stayed > 1 min
+          await finalizeActiveStopIfQualified(activeStopCandidate.lastTs || now);
+          activeStopCandidate = {
+            id: `stop_${now}`,
+            dateKey: dateKey,
+            lat: point.lat,
+            lng: point.lng,
+            startTs: now,
+            lastTs: now,
+            placeName: null
+          };
+        }
+      }
+
+      dayLog.updatedAt = now;
+      saveLocalCaptainLogs(allLogs);
+      if (!selectedCaptainLogDate || selectedCaptainLogDate === dateKey) {
+        selectedCaptainLogDate = dateKey;
+        renderCaptainLogUI(dateKey, dayLog);
+      }
+      persistCaptainDayLogToFirebase(dateKey, dayLog);
+    }
+
+    async function loadCaptainDayLog(dateKey) {
+      if (!isCaptain) return;
+      const targetDate = dateKey || selectedCaptainLogDate || getTodayIsoIST();
+      selectedCaptainLogDate = targetDate;
+      const allLogs = getLocalCaptainLogs();
+      const localDay = ensureDayLog(allLogs, targetDate);
+      renderCaptainLogUI(targetDate, localDay);
+
+      try {
+        const res = await fetch(`${CAPTAIN_LOGS_NODE_URL}/${targetDate}.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const remoteDay = await res.json();
+          if (remoteDay && typeof remoteDay === "object") {
+            const merged = {
+              date: targetDate,
+              distanceMeters: Math.max(localDay.distanceMeters || 0, Number(remoteDay.distanceMeters || 0)),
+              stops: (Array.isArray(remoteDay.stops) && remoteDay.stops.length >= localDay.stops.length) ? remoteDay.stops : localDay.stops,
+              path: (Array.isArray(remoteDay.path) && remoteDay.path.length >= localDay.path.length) ? remoteDay.path : localDay.path,
+              updatedAt: Math.max(localDay.updatedAt || 0, Number(remoteDay.updatedAt || 0))
+            };
+            allLogs[targetDate] = merged;
+            saveLocalCaptainLogs(allLogs);
+            renderCaptainLogUI(targetDate, merged);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function onCaptainLogDateChange(dateKey) {
+      loadCaptainDayLog(dateKey);
+    }
+
+    function renderCaptainLogUI(dateKey, dayLog) {
+      if (!isCaptain) return;
+      const selectEl = document.getElementById("captainLogDateSelect");
+      const distEl = document.getElementById("statDistanceVal");
+      const countEl = document.getElementById("statStopsCountVal");
+      const timeEl = document.getElementById("statTotalStopTimeVal");
+      const listEl = document.getElementById("captainStopsList");
+      if (!selectEl || !distEl || !countEl || !timeEl || !listEl) return;
+
+      const allLogs = getLocalCaptainLogs();
+      const todayKey = getTodayIsoIST();
+      const dateSet = new Set([todayKey, dateKey, ...Object.keys(allLogs)]);
+      const sortedDates = Array.from(dateSet).filter(Boolean).sort().reverse();
+
+      selectEl.innerHTML = sortedDates.map((d) => {
+        const label = d === todayKey ? `ഇന്ന് (${d})` : d;
+        return `<option value="${d}" ${d === dateKey ? "selected" : ""}>${label}</option>`;
+      }).join("");
+
+      const meters = Number(dayLog.distanceMeters || 0);
+      distEl.textContent = meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
+
+      const stops = Array.isArray(dayLog.stops) ? dayLog.stops : [];
+      countEl.textContent = String(stops.length);
+
+      const totalStopMs = stops.reduce((sum, s) => sum + Number(s.durationMs || 0), 0);
+      const totalMins = Math.round(totalStopMs / 60000);
+      timeEl.textContent = totalMins >= 60 ? `${Math.floor(totalMins / 60)}മ. ${totalMins % 60}മി.` : `${totalMins} മി.`;
+
+      if (stops.length === 0) {
+        listEl.innerHTML = `<div class="captain-empty-log">ഈ ദിവസം 1 മിനിറ്റിൽ കൂടുതൽ നിന്ന സ്ഥലങ്ങൾ ഇതുവരെ രേഖപ്പെടുത്തിയിട്ടില്ല.</div>`;
+        if (isAdmin) renderTimeLostReport(dayLog, dateKey);
+        return;
+      }
+
+      listEl.innerHTML = stops.map((stop, idx) => {
+        const mapLink = `https://www.google.com/maps?q=${stop.lat},${stop.lng}`;
+        const ongoingClass = stop.ongoing ? " ongoing" : "";
+        const timeRange = `${stop.startTime || ""} – ${stop.endTime || ""}`;
+        return `
+          <div class="captain-stop-item${ongoingClass}">
+            <div class="captain-stop-main">
+              <div class="captain-stop-place">${idx + 1}. ${stop.placeName || `${stop.lat.toFixed(5)}, ${stop.lng.toFixed(5)}`}</div>
+              <div class="captain-stop-meta">🕒 ${timeRange} • ⏱️ ${stop.durationLabel || "1+ മിനിറ്റ്"}</div>
+            </div>
+            <a class="captain-stop-map" href="${mapLink}" target="_blank" rel="noopener noreferrer">മാപ്പ്</a>
+          </div>
+        `;
+      }).join("");
+
+      if (isAdmin) renderTimeLostReport(dayLog, dateKey);
+    }
+
+    function getTimeLostDayLog(dateKey) {
+      const targetDate = dateKey || selectedCaptainLogDate || getTodayIsoIST();
+      const allLogs = getLocalCaptainLogs();
+      return { dateKey: targetDate, dayLog: ensureDayLog(allLogs, targetDate), allLogs };
+    }
+
+    function onAdminTimeLostDateChange(dateKey) {
+      selectedCaptainLogDate = dateKey;
+      refreshAdminTimeLostReport();
+    }
+
+    async function refreshAdminTimeLostReport() {
+      if (!isAdmin) return;
+      const targetDate = selectedCaptainLogDate || getTodayIsoIST();
+      const allLogs = getLocalCaptainLogs();
+      let dayLog = ensureDayLog(allLogs, targetDate);
+
+      try {
+        const res = await fetch(`${CAPTAIN_LOGS_NODE_URL}/${targetDate}.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const remoteDay = await res.json();
+          if (remoteDay && typeof remoteDay === "object") {
+            dayLog = {
+              date: targetDate,
+              distanceMeters: Math.max(dayLog.distanceMeters || 0, Number(remoteDay.distanceMeters || 0)),
+              stops: (Array.isArray(remoteDay.stops) && remoteDay.stops.length >= dayLog.stops.length) ? remoteDay.stops : dayLog.stops,
+              path: (Array.isArray(remoteDay.path) && remoteDay.path.length >= dayLog.path.length) ? remoteDay.path : dayLog.path,
+              updatedAt: Math.max(dayLog.updatedAt || 0, Number(remoteDay.updatedAt || 0))
+            };
+            allLogs[targetDate] = dayLog;
+            saveLocalCaptainLogs(allLogs);
+          }
+        }
+      } catch (e) {}
+
+      renderTimeLostReport(dayLog, targetDate);
+    }
+
+    function renderTimeLostReport(dayLog, activeDateKey) {
+      if (!isAdmin) return;
+      const dateSelect = document.getElementById("adminTimeLostDateSelect");
+      const summaryEl = document.getElementById("captainTimeLostSummary");
+      const listEl = document.getElementById("captainTimeLostList");
+      if (!summaryEl || !listEl) return;
+
+      const resolvedDate = activeDateKey || (dayLog && dayLog.date) || selectedCaptainLogDate || getTodayIsoIST();
+      const logBundle = dayLog && typeof dayLog === "object" ? dayLog : getTimeLostDayLog(resolvedDate).dayLog;
+
+      if (dateSelect) {
+        const allLogs = getLocalCaptainLogs();
+        const todayKey = getTodayIsoIST();
+        const dateSet = new Set([todayKey, resolvedDate, ...Object.keys(allLogs)]);
+        const sortedDates = Array.from(dateSet).filter(Boolean).sort().reverse();
+        dateSelect.innerHTML = sortedDates.map((d) => {
+          const label = d === todayKey ? `ഇന്ന് (${d})` : d;
+          return `<option value="${d}" ${d === resolvedDate ? "selected" : ""}>${label}</option>`;
+        }).join("");
+      }
+
+      const stops = Array.isArray(logBundle.stops) ? [...logBundle.stops].sort((a, b) => Number(a.startTs || 0) - Number(b.startTs || 0)) : [];
+      const LONG_HALT_THRESHOLD_MS = 5 * 60 * 1000; // >5 mins at one house/spot counts extra delay beyond normal 4 min visit
+      const NORMAL_HOUSE_VISIT_MS = 4 * 60 * 1000;
+      const SLOW_TRANSIT_THRESHOLD_MS = 4 * 60 * 1000; // >4 mins walking/travel gap between stops
+
+      const lostEvents = [];
+      let totalLostMs = 0;
+      let longHaltCount = 0;
+      let transitDelayCount = 0;
+
+      stops.forEach((stop, idx) => {
+        const durMs = Number(stop.durationMs || 0);
+        // 1. Long halt / extra delay at a house or junction (> 5 mins)
+        if (durMs > LONG_HALT_THRESHOLD_MS) {
+          const extraLostMs = durMs - NORMAL_HOUSE_VISIT_MS;
+          totalLostMs += extraLostMs;
+          longHaltCount += 1;
+          lostEvents.push({
+            type: "long-halt",
+            sortTs: Number(stop.startTs || 0),
+            title: `കൂടുതൽ സമയം നിന്നത്: ${stop.placeName || `${stop.lat.toFixed(5)}, ${stop.lng.toFixed(5)}`}`,
+            meta: `🕒 ${stop.startTime || ""} – ${stop.endTime || ""} (ആകെ ${stop.durationLabel || formatDurationMl(durMs)})`,
+            lostLabel: `+${formatDurationMl(extraLostMs)} അധികം`,
+            mapLink: `https://www.google.com/maps?q=${stop.lat},${stop.lng}`
+          });
+        }
+
+        // 2. Travel / walking gap between consecutive stops (> 4 mins)
+        if (idx > 0) {
+          const prevStop = stops[idx - 1];
+          const prevEnd = Number(prevStop.endTs || prevStop.startTs || 0);
+          const currStart = Number(stop.startTs || 0);
+          const gapMs = currStart - prevEnd;
+          if (gapMs > SLOW_TRANSIT_THRESHOLD_MS) {
+            const distM = haversineMeters(prevStop, stop);
+            const distStr = distM >= 1000 ? `${(distM / 1000).toFixed(2)} km` : `${Math.round(distM)} m`;
+            totalLostMs += gapMs;
+            transitDelayCount += 1;
+            lostEvents.push({
+              type: "transit-gap",
+              sortTs: prevEnd,
+              title: `യാത്രാ ഇടവേള: ${prevStop.placeName || "മുൻ സ്ഥലം"} → ${stop.placeName || "അടുത്ത സ്ഥലം"}`,
+              meta: `🕒 ${formatTimeIST(prevEnd)} – ${formatTimeIST(currStart)} • ദൂരം: ${distStr}`,
+              lostLabel: `${formatDurationMl(gapMs)} യാത്ര`,
+              mapLink: `https://www.google.com/maps/dir/?api=1&origin=${prevStop.lat},${prevStop.lng}&destination=${stop.lat},${stop.lng}&travelmode=walking`
+            });
+          }
+        }
+      });
+
+      const totalLostFormatted = totalLostMs > 0 ? formatDurationMl(totalLostMs) : "0 മിനിറ്റ്";
+      summaryEl.innerHTML = `
+        <span class="tl-pill total-lost">⏱️ ആകെ നഷ്ടപ്പെട്ട സമയം: ${totalLostFormatted}</span>
+        <span class="tl-pill">🏠 നീണ്ട സ്റ്റോപ്പുകൾ (5+ മി.): ${longHaltCount}</span>
+        <span class="tl-pill">🚶 യാത്രാ ഇടവേളകൾ (4+ മി.): ${transitDelayCount}</span>
+      `;
+
+      if (lostEvents.length === 0) {
+        listEl.innerHTML = `<div class="captain-empty-log">ഇതുവരെ അമിതമായി സമയം നഷ്ടപ്പെട്ട സ്ഥലങ്ങളോ നീണ്ട യാത്രാ ഇടവേളകളോ രേഖപ്പെടുത്തിയിട്ടില്ല.</div>`;
+        return;
+      }
+
+      lostEvents.sort((a, b) => a.sortTs - b.sortTs);
+      listEl.innerHTML = lostEvents.map((ev, i) => {
+        const isTransit = ev.type === "transit-gap";
+        return `
+          <div class="time-lost-item ${ev.type}">
+            <div class="tl-item-main">
+              <div class="tl-item-title">${i + 1}. ${ev.title}</div>
+              <div class="tl-item-meta">${ev.meta}</div>
+            </div>
+            <a class="tl-badge ${isTransit ? "transit" : ""}" href="${ev.mapLink}" target="_blank" rel="noopener noreferrer">${ev.lostLabel} ↗</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCaptainFullRouteMap() {
+      const dateKey = selectedCaptainLogDate || getTodayIsoIST();
+      const allLogs = getLocalCaptainLogs();
+      const dayLog = ensureDayLog(allLogs, dateKey);
+      const pts = (dayLog.stops && dayLog.stops.length >= 2) ? dayLog.stops : dayLog.path;
+      if (!pts || pts.length === 0) {
+        alert("ഈ ദിവസത്തെ റൂട്ട് വിവരങ്ങൾ ഇതുവരെ ലഭ്യമല്ല.");
+        return;
+      }
+      const url = buildCaptainMovementMapUrl(pts, pts[pts.length - 1]);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
     function renderUserLocationUI(data) {
       const card = document.getElementById("userLocationCard");
       const instruction = document.getElementById("userLocationInstruction");
@@ -2251,6 +3529,7 @@
       }
       card.classList.remove("hidden");
 
+      const trail = data && Array.isArray(data.trail) ? data.trail : captainMovementTrail;
       if (data && data.active && typeof data.lat === "number" && typeof data.lng === "number") {
         saveLastRegisteredLocation(data.lat, data.lng, data.timeLabel, data.updatedAt);
         card.classList.remove("off");
@@ -2258,13 +3537,14 @@
         mapBtn.classList.remove("last-known");
         mapBtn.onclick = null;
         const timeSuffix = data.timeLabel ? ` (${data.timeLabel})` : "";
-        instruction.textContent = `കരോൾ ലൊക്കേഷൻ • മാപ്പിൽ കാണാൻ തുറക്കുക${timeSuffix}`;
-        mapBtn.href = `https://www.google.com/maps?q=${data.lat},${data.lng}`;
+        const moveSuffix = data.movementDesc ? ` • ${data.movementDesc}` : "";
+        instruction.textContent = `കരോൾ ലൊക്കേഷൻ${timeSuffix}${moveSuffix} • കൃത്യമായ നീക്കവും സ്ഥാനവും മാപ്പിൽ കാണാം`;
+        mapBtn.href = data.mapUrl || buildCaptainMovementMapUrl(trail, data);
         mapBtn.innerHTML = `
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="3 11 22 2 13 21 11 13 3 11"/>
           </svg>
-          <span>മാപ്പ്</span>
+          <span>നീക്കവും മാപ്പും</span>
         `;
         mapBtn.classList.remove("hidden");
       } else {
@@ -2274,7 +3554,7 @@
         if (lastKnown) {
           const timeSuffix = lastKnown.timeLabel ? ` (${lastKnown.timeLabel})` : "";
           instruction.textContent = `ലൊക്കേഷൻ ഓഫ് • അവസാന ലൊക്കേഷൻ കാണാം${timeSuffix}`;
-          mapBtn.href = `https://www.google.com/maps?q=${lastKnown.lat},${lastKnown.lng}`;
+          mapBtn.href = buildCaptainMovementMapUrl(trail, lastKnown);
           mapBtn.classList.add("last-known");
           mapBtn.classList.remove("hidden");
           mapBtn.innerHTML = `
@@ -2383,11 +3663,16 @@
       if (pollTimer) clearInterval(pollTimer);
       pollLiveState(true);
       pollLocationState();
+      let adminPollTick = 0;
       pollTimer = setInterval(() => {
         if (isCaptain || isFollowingLive) {
           pollLiveState(false);
         }
         pollLocationState();
+        adminPollTick += 1;
+        if (adminPollTick % 2 === 0 && !isAdmin) {
+          syncAdminConfigFromCloud();
+        }
       }, 2500);
     }
 
@@ -2690,6 +3975,350 @@
     if (matchIdx !== -1) {
       selectedDateIndex = matchIdx;
     }
+
+    const DEFAULT_SONGS_BACKUP = JSON.parse(JSON.stringify(songs));
+    const DEFAULT_DATES_BACKUP = JSON.parse(JSON.stringify(carolDates));
+    const DEFAULT_INST_BACKUP = JSON.parse(JSON.stringify(instructions));
+    let isAdmin = false;
+
+    function applyAdminDataBundle(bundle) {
+      if (!bundle || typeof bundle !== "object") return;
+      if (Array.isArray(bundle.songs) && bundle.songs.length > 0) {
+        songs.length = 0;
+        bundle.songs.forEach((s) => songs.push(s));
+        songs.sort((a, b) => Number(a.number) - Number(b.number));
+      }
+      if (Array.isArray(bundle.carolDates) && bundle.carolDates.length > 0) {
+        carolDates.length = 0;
+        bundle.carolDates.forEach((d) => carolDates.push(d));
+      }
+      if (Array.isArray(bundle.instructions) && bundle.instructions.length > 0) {
+        instructions.length = 0;
+        bundle.instructions.forEach((inst) => instructions.push(inst));
+      }
+    }
+
+    function loadLocalAdminOverrides() {
+      try {
+        const raw = localStorage.getItem("carol_admin_overrides_v1");
+        if (raw) {
+          applyAdminDataBundle(JSON.parse(raw));
+        }
+      } catch (e) {}
+    }
+
+    async function syncAdminConfigFromCloud() {
+      try {
+        const res = await fetch(`${ADMIN_CONFIG_NODE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          applyAdminDataBundle(data);
+          try {
+            localStorage.setItem("carol_admin_overrides_v1", JSON.stringify(data));
+          } catch (e) {}
+          renderInstructions();
+          renderCarolDates();
+          filterSongs();
+          if (!songView.classList.contains("hidden") && songs[currentSongIndex]) {
+            const cur = songs[currentSongIndex];
+            document.getElementById("viewNumber").textContent = `#${cur.number}`;
+            document.getElementById("viewTitle").textContent = cur.title;
+            document.getElementById("viewLyrics").textContent = cur.lyrics;
+          }
+          if (isAdmin) {
+            const countEl = document.getElementById("adminSongCount");
+            if (countEl) countEl.textContent = String(songs.length);
+      if (isAdmin) refreshAdminTimeLostReport();
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function saveAndPublishAdminConfig() {
+      const bundle = {
+        songs: songs,
+        carolDates: carolDates,
+        instructions: instructions,
+        updatedAt: Date.now()
+      };
+      try {
+        localStorage.setItem("carol_admin_overrides_v1", JSON.stringify(bundle));
+      } catch (e) {}
+      renderInstructions();
+      renderCarolDates();
+      filterSongs();
+      refreshAdminUI();
+      try {
+        await fetch(ADMIN_CONFIG_NODE_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bundle)
+        });
+      } catch (e) {}
+    }
+
+    function updateAdminButtonUI() {
+      const adminBtn = document.getElementById("adminBtn");
+      const adminPanel = document.getElementById("adminPanel");
+      if (!adminBtn || !adminPanel) return;
+      if (isAdmin) {
+        adminBtn.textContent = "⚙️ അഡ്മിൻ (ON)";
+        adminBtn.className = "sync-pill captain-on";
+        adminPanel.classList.remove("hidden");
+        refreshAdminUI();
+      } else {
+        adminBtn.textContent = "⚙️ അഡ്മിൻ";
+        adminBtn.className = "sync-pill";
+        adminPanel.classList.add("hidden");
+      }
+    }
+
+    function toggleAdminAuth() {
+      if (isAdmin) {
+        const panel = document.getElementById("adminPanel");
+        if (panel) {
+          panel.classList.toggle("hidden");
+          if (!panel.classList.contains("hidden")) {
+            refreshAdminUI();
+            panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+        return;
+      }
+      const entered = prompt("അഡ്മിൻ പാനൽ പാസ്‌വേഡ് നൽകുക:");
+      if (entered === null) return;
+      if (entered.trim() === ADMIN_PIN) {
+        isAdmin = true;
+        try { sessionStorage.setItem("carol_admin_auth", "1"); } catch (e) {}
+        updateAdminButtonUI();
+        const panel = document.getElementById("adminPanel");
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        alert("തെറ്റായ അഡ്മിൻ പാസ്‌വേഡ്!");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      try { sessionStorage.removeItem("carol_admin_auth"); } catch (e) {}
+      updateAdminButtonUI();
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = {
+        songs: ["adminSongsTab", "adminTabSongsBtn"],
+        dates: ["adminDatesTab", "adminTabDatesBtn"],
+        instructions: ["adminInstTab", "adminTabInstBtn"],
+        timelost: ["adminTimeLostTab", "adminTabTimeLostBtn"]
+      };
+      Object.keys(tabs).forEach((key) => {
+        const [panelId, btnId] = tabs[key];
+        const pEl = document.getElementById(panelId);
+        const bEl = document.getElementById(btnId);
+        if (pEl) pEl.classList.toggle("hidden", key !== tab);
+        if (bEl) bEl.classList.toggle("active", key === tab);
+      });
+      refreshAdminUI();
+      if (tab === 'timelost') refreshAdminTimeLostReport();
+    }
+
+    function refreshAdminUI() {
+      // Refresh Songs List
+      const countEl = document.getElementById("adminSongCount");
+      const listEl = document.getElementById("adminSongsList");
+      if (countEl) countEl.textContent = String(songs.length);
+      if (listEl) {
+        listEl.innerHTML = songs.map((s) => `
+          <div class="admin-list-item">
+            <div class="admin-list-item-text">#${s.number} — ${s.title}</div>
+            <div class="admin-mini-actions">
+              <button type="button" class="admin-mini-btn" onclick="adminEditSong(${s.number})">തിരുത്തുക</button>
+              <button type="button" class="admin-mini-btn del" onclick="adminDeleteSong(${s.number})">നീക്കുക</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Refresh Dates Dropdown
+      const dateSel = document.getElementById("adminDateSelect");
+      if (dateSel) {
+        const currentVal = dateSel.value !== "" ? Number(dateSel.value) : 0;
+        dateSel.innerHTML = carolDates.map((d, i) =>
+          `<option value="${i}">ദിവസം ${d.id}: ${d.dateLabel} (${d.day})</option>`
+        ).join("");
+        const safeIdx = currentVal >= 0 && currentVal < carolDates.length ? currentVal : 0;
+        dateSel.value = String(safeIdx);
+        adminLoadDateForm(safeIdx);
+      }
+
+      // Refresh Instructions List
+      const instListEl = document.getElementById("adminInstList");
+      if (instListEl) {
+        instListEl.innerHTML = instructions.map((txt, idx) => `
+          <div class="admin-list-item">
+            <div class="admin-list-item-text">${idx + 1}. ${txt}</div>
+            <div class="admin-mini-actions">
+              <button type="button" class="admin-mini-btn" onclick="adminEditInstruction(${idx})">തിരുത്തുക</button>
+              <button type="button" class="admin-mini-btn del" onclick="adminDeleteInstruction(${idx})">നീക്കുക</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function adminResetSongForm() {
+      document.getElementById("adminEditSongOrigNum").value = "";
+      document.getElementById("adminSongNum").value = songs.length ? Math.max(...songs.map(s => Number(s.number))) + 1 : 1;
+      document.getElementById("adminSongTitle").value = "";
+      document.getElementById("adminSongLyrics").value = "";
+      document.getElementById("adminSongFormTitle").textContent = "➕ പുതിയ ഗാനം ചേർക്കുക / തിരുത്തുക";
+    }
+
+    function adminEditSong(num) {
+      const song = songs.find((s) => Number(s.number) === Number(num));
+      if (!song) return;
+      document.getElementById("adminEditSongOrigNum").value = String(song.number);
+      document.getElementById("adminSongNum").value = String(song.number);
+      document.getElementById("adminSongTitle").value = song.title;
+      document.getElementById("adminSongLyrics").value = song.lyrics;
+      document.getElementById("adminSongFormTitle").textContent = `✏️ ഗാനം #${song.number} തിരുത്തുന്നു`;
+      document.getElementById("adminSongTitle").focus();
+    }
+
+    async function adminSaveSong() {
+      const origNumRaw = document.getElementById("adminEditSongOrigNum").value;
+      const num = Number(document.getElementById("adminSongNum").value);
+      const title = document.getElementById("adminSongTitle").value.trim();
+      const lyrics = document.getElementById("adminSongLyrics").value.trim();
+
+      if (!num || num < 1 || !title || !lyrics) {
+        alert("ദയവായി ഗാന നമ്പർ, പേര്, വരികൾ എന്നിവയെല്ലാം നൽകുക.");
+        return;
+      }
+
+      if (origNumRaw) {
+        const idx = songs.findIndex((s) => Number(s.number) === Number(origNumRaw));
+        if (idx !== -1) songs.splice(idx, 1);
+      }
+      const dupIdx = songs.findIndex((s) => Number(s.number) === num);
+      if (dupIdx !== -1) {
+        songs[dupIdx] = { number: num, title, lyrics };
+      } else {
+        songs.push({ number: num, title, lyrics });
+      }
+      songs.sort((a, b) => Number(a.number) - Number(b.number));
+      await saveAndPublishAdminConfig();
+      adminResetSongForm();
+      alert(`✅ ഗാനം #${num} സേവ് ചെയ്തു!`);
+    }
+
+    async function adminDeleteSong(num) {
+      if (songs.length <= 1) {
+        alert("കുറഞ്ഞത് ഒരു ഗാനമെങ്കിലും ഉണ്ടായിരിക്കണം.");
+        return;
+      }
+      if (!confirm(`ഗാനം #${num} നീക്കം ചെയ്യണോ?`)) return;
+      const idx = songs.findIndex((s) => Number(s.number) === Number(num));
+      if (idx !== -1) {
+        songs.splice(idx, 1);
+        await saveAndPublishAdminConfig();
+      }
+    }
+
+    function adminLoadDateForm(idxStr) {
+      const idx = Number(idxStr);
+      const item = carolDates[idx];
+      if (!item) return;
+      document.getElementById("adminDateLabel").value = item.dateLabel || "";
+      document.getElementById("adminDateDay").value = item.day || "";
+      document.getElementById("adminDateLeadership").value = item.leadership || "";
+      document.getElementById("adminDateRoute").value = item.route || "";
+    }
+
+    async function adminSaveDate() {
+      const idx = Number(document.getElementById("adminDateSelect").value);
+      const item = carolDates[idx];
+      if (!item) return;
+      item.dateLabel = document.getElementById("adminDateLabel").value.trim() || item.dateLabel;
+      item.day = document.getElementById("adminDateDay").value.trim() || item.day;
+      item.leadership = document.getElementById("adminDateLeadership").value.trim() || item.leadership;
+      item.route = document.getElementById("adminDateRoute").value.trim() || item.route;
+      selectedDateIndex = idx;
+      await saveAndPublishAdminConfig();
+      alert(`✅ ${item.dateLabel} വിവരങ്ങൾ അപ്ഡേറ്റ് ചെയ്തു!`);
+    }
+
+    async function adminAddInstruction() {
+      const input = document.getElementById("adminNewInstText");
+      const val = input.value.trim();
+      if (!val) {
+        alert("നിർദേശം ടൈപ്പ് ചെയ്യുക.");
+        return;
+      }
+      instructions.push(val);
+      input.value = "";
+      await saveAndPublishAdminConfig();
+    }
+
+    async function adminEditInstruction(idx) {
+      const current = instructions[idx];
+      if (current === undefined) return;
+      const updated = prompt("നിർദേശം തിരുത്തുക:", current);
+      if (updated === null) return;
+      const trimmed = updated.trim();
+      if (!trimmed) return;
+      instructions[idx] = trimmed;
+      await saveAndPublishAdminConfig();
+    }
+
+    async function adminDeleteInstruction(idx) {
+      if (!confirm(`നിർദേശം #${idx + 1} നീക്കം ചെയ്യണോ?`)) return;
+      instructions.splice(idx, 1);
+      await saveAndPublishAdminConfig();
+    }
+
+    async function adminForceClearLiveLock() {
+      if (!confirm("നിലവിലെ സോങ് ക്യാപ്റ്റൻ ലോക്ക് ഒഴിവാക്കണോ?")) return;
+      try {
+        await fetch(LIVE_NODE_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            songNumber: lastRemoteSongNum || songs[0].number,
+            captainId: null,
+            updatedAt: Date.now()
+          })
+        });
+        alert("✅ ക്യാപ്റ്റൻ ലോക്ക് ഒഴിവാക്കി.");
+      } catch (e) {
+        alert("നെറ്റ്‌വർക്ക് പിശക്. വീണ്ടും ശ്രമിക്കുക.");
+      }
+    }
+
+    async function adminResetAllCustomizations() {
+      if (!confirm("എല്ലാ മാറ്റങ്ങളും ഒഴിവാക്കി യഥാർത്ഥ ഗാനങ്ങളും തീയതികളും നിർദേശങ്ങളും പുനഃസ്ഥാപിക്കണോ?")) return;
+      songs.length = 0;
+      DEFAULT_SONGS_BACKUP.forEach((s) => songs.push(JSON.parse(JSON.stringify(s))));
+      carolDates.length = 0;
+      DEFAULT_DATES_BACKUP.forEach((d) => carolDates.push(JSON.parse(JSON.stringify(d))));
+      instructions.length = 0;
+      DEFAULT_INST_BACKUP.forEach((i) => instructions.push(i));
+      try { localStorage.removeItem("carol_admin_overrides_v1"); } catch (e) {}
+      await saveAndPublishAdminConfig();
+      alert("✅ ഡിഫോൾട്ട് ഡാറ്റ പുനഃസ്ഥാപിച്ചു.");
+    }
+
+    loadLocalAdminOverrides();
+    try {
+      if (sessionStorage.getItem("carol_admin_auth") === "1") {
+        isAdmin = true;
+      }
+    } catch (e) {}
+    updateAdminButtonUI();
+    adminResetSongForm();
+    syncAdminConfigFromCloud();
+
     renderInstructions();
     renderCarolDates();
     renderIndex();
@@ -2785,6 +4414,7 @@
         navigator.serviceWorker.register(swUrl).catch(() => {});
       });
     }
+
 
   </script>
 </body>
